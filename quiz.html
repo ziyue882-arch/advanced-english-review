@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高级英语期末刷题神器（105题+错题本）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --green-bd: #86efac;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-bd: #fca5a5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 84px;
+  }
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 12px 14px 20px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .sub-badge {
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  .pills-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .pills-row::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: #334155;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .progress-wrap {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .q-tag {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .wrong-tag {
+    background: var(--red-bg);
+    color: var(--red);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    display: none;
+  }
+  .wrong-tag.show { display: inline-block; }
+  .stem {
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 70px;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+    text-align: center;
+    padding: 0 4px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    min-height: 52px;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 15.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .opt-btn:active { transform: scale(0.99); }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--green-bg);
+    border-color: var(--green-bd);
+    color: var(--green);
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--green);
+    color: #fff;
+  }
+  .opt-btn.wrong {
+    background: var(--red-bg);
+    border-color: var(--red-bd);
+    color: var(--red);
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--red);
+    color: #fff;
+  }
+  .opt-btn:disabled { cursor: default; }
+  .feedback {
+    margin-top: 16px;
+    border-radius: 12px;
+    padding: 13px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .fb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .fb-head.ok { color: var(--green); }
+  .fb-head.err { color: var(--red); }
+  .fb-block {
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .fb-trans {
+    background: var(--primary-soft);
+    color: #1e3a8a;
+  }
+  .fb-expl {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+  .fb-expl code {
+    background: #f1f5f9;
+    color: #991b1b;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+    font-weight: 700;
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 50;
+  }
+  .bottom-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 8px;
+  }
+  .nav-btn {
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: default; }
+  .panel { display: none; }
+  .panel.show { display: block; }
+  .wb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .sm-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #1e293b;
+  }
+  .sm-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sm-btn.danger { color: var(--red); border-color: var(--red-bd); background: var(--red-bg); }
+  .wb-list-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: #fff;
+    border-radius: 14px;
+    border: 1px dashed #cbd5e1;
+  }
+  .mock-summary {
+    background: var(--amber-bg);
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    display: none;
+  }
+  .mock-summary.show { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="title">高级英语刷题神器</div>
+    <div style="display:flex;gap:6px;align-items:center;"><a class="sub-badge" style="text-decoration:none;background:#1e3a8a;color:#fff;" href="./index.html">📖 看复习资料</a><span class="sub-badge" id="accuracyBadge">正确率 0%</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-mode="practice">单元刷题</button>
+    <button class="tab-btn" data-mode="mock">考前模拟(10)</button>
+    <button class="tab-btn" data-mode="wrong">错题本 (<span id="wbCount">0</span>)</button>
+  </div>
+
+  <div id="practiceControls">
+    <div class="pills-row" id="unitPills">
+      <button class="pill active" data-unit="all">全部 105题</button>
+      <button class="pill" data-unit="1">U1 (19)</button>
+      <button class="pill" data-unit="2">U2 (11)</button>
+      <button class="pill" data-unit="3">U3 (15)</button>
+      <button class="pill" data-unit="4">U4 (15)</button>
+      <button class="pill" data-unit="5">U5 (15)</button>
+      <button class="pill" data-unit="6">U6 (15)</button>
+      <button class="pill" data-unit="7">U7 (15)</button>
+    </div>
+    <div class="status-bar">
+      <span id="progressText">第 1 / 105 题</span>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="pill" id="shuffleBtn" type="button">顺序</button>
+    </div>
+  </div>
+
+  <div id="mockControls" style="display:none;">
+    <div class="status-bar">
+      <span id="mockProgressText">模拟卷 第 1 / 10 题</span>
+      <button class="pill active" id="newMockBtn" type="button">换一套10题</button>
+    </div>
+    <div class="mock-summary" id="mockSummary">
+      <span id="mockScoreText"></span>
+      <button class="sm-btn primary" id="retryMockBtn" type="button">再来一套</button>
+    </div>
+  </div>
+
+  <div id="wrongPanel" class="panel">
+    <div class="wb-actions">
+      <button class="sm-btn primary" id="startWrongQuizBtn" type="button">开始重刷错题</button>
+      <label style="font-size:12.5px;color:#475569;display:flex;align-items:center;gap:4px;cursor:pointer;">
+        <input type="checkbox" id="autoRemoveChk" checked> 答对自动移出
+      </button>
+      <button class="sm-btn danger" id="clearWrongBtn" type="button" style="margin-left:auto;">清空</button>
+    </div>
+    <div id="wrongListContainer"></div>
+  </div>
+
+  <div id="quizCard" class="card">
+    <div class="q-meta">
+      <span class="q-tag" id="qTag">Unit 1 · 第1题</span>
+      <span class="wrong-tag" id="qWrongTag">错题本中</span>
+    </div>
+    <div class="stem" id="qStem"></div>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback" id="qFeedback">
+      <div class="fb-head" id="fbHead"></div>
+      <div class="fb-block fb-trans" id="fbTrans"></div>
+      <div class="fb-block fb-expl" id="fbExpl"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" type="button">上一题</button>
+    <button class="nav-btn" id="bookmarkBtn" type="button">加入错题本</button>
+    <button class="nav-btn primary" id="nextBtn" type="button">下一题</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": "U1-1", "unit": 1, "num": 1, "stem": "The most ______ feature of the contemporary university is the pervasive consumerist mindset that treats education as a commodity rather than a process of self-transformation.", "options": ["speculative", "discreet", "salient", "protracted"], "answerIndex": 2, "translation": "当代大学最显著的特征，就是普遍存在的消费主义心态——它把教育视为一种商品，而非自我重塑的过程。", "explanation": "修饰 `feature`（特征），表“最突出的、最显眼的”，固定搭配 `salient feature`，源自课文第8段 *salient enemy*。", "translationHtml": "当代大学最显著的特征，就是普遍存在的消费主义心态——它把教育视为一种商品，而非自我重塑的过程。", "explanationHtml": "修饰 <code>feature</code>（特征），表“最突出的、最显眼的”，固定搭配 <code>salient feature</code>，源自课文第8段 *salient enemy*。", "stemHtml": "The most <span class=\"blank\">______</span> feature of the contemporary university is the pervasive consumerist mindset that treats education as a commodity rather than a process of self-transformation."}, {"id": "U1-2", "unit": 1, "num": 2, "stem": "Genuine liberal education demands intellectual ______: the willingness to confront ideas that challenge your deepest beliefs and values.", "options": ["ethos", "wherewithal", "grit", "temerity"], "answerIndex": 2, "translation": "真正的博雅教育需要思想上的坚毅：即愿意直面那些挑战你最深层信仰和价值观的观点。", "explanation": "`intellectual` 后需接不可数名词作 `demands` 的宾语；`grit` 原指“粗砂”，在美式英语中引申为“骨气、韧劲”。", "translationHtml": "真正的博雅教育需要思想上的坚毅：即愿意直面那些挑战你最深层信仰和价值观的观点。", "explanationHtml": "<code>intellectual</code> 后需接不可数名词作 <code>demands</code> 的宾语；<code>grit</code> 原指“粗砂”，在美式英语中引申为“骨气、韧劲”。", "stemHtml": "Genuine liberal education demands intellectual <span class=\"blank\">______</span>: the willingness to confront ideas that challenge your deepest beliefs and values."}, {"id": "U1-3", "unit": 1, "num": 3, "stem": "The 1980s debate over the literary canon ______ a series of fierce campus conflicts over who gets to define what counts as \"great literature.\"", "options": ["minced", "disgorged", "commended", "detonated"], "answerIndex": 3, "translation": "20世纪80年代关于文学经典的争论，在校园里引发了一系列围绕“谁有权定义伟大文学”的激烈冲突。", "explanation": "`detonate` 意为“引爆、触发”，句中主语是 *The 1980s debate*（过去时间），故动词须用过去式 `detonated`。", "translationHtml": "20世纪80年代关于文学经典的争论，在校园里引发了一系列围绕“谁有权定义伟大文学”的激烈冲突。", "explanationHtml": "<code>detonate</code> 意为“引爆、触发”，句中主语是 *The 1980s debate*（过去时间），故动词须用过去式 <code>detonated</code>。", "stemHtml": "The 1980s debate over the literary canon <span class=\"blank\">______</span> a series of fierce campus conflicts over who gets to define what counts as &quot;great literature.&quot;"}, {"id": "U1-4", "unit": 1, "num": 4, "stem": "Critics of the traditional curriculum argue that the old system enforced the ______ of minority cultures into a dominant white Western framework, erasing alternative voices and histories.", "options": ["assimilation", "precept", "temerity", "discomfiture"], "answerIndex": 0, "translation": "传统课程的批评者认为，旧体制强迫少数族裔文化同化进占主导地位的白人西方框架之中，抹去了其他声音与历史。", "explanation": "定冠词 `the` 后接名词，`assimilation into...` 表示“被同化/融入进……之中”。", "translationHtml": "传统课程的批评者认为，旧体制强迫少数族裔文化同化进占主导地位的白人西方框架之中，抹去了其他声音与历史。", "explanationHtml": "定冠词 <code>the</code> 后接名词，<code>assimilation into...</code> 表示“被同化/融入进……之中”。", "stemHtml": "Critics of the traditional curriculum argue that the old system enforced the <span class=\"blank\">______</span> of minority cultures into a dominant white Western framework, erasing alternative voices and histories."}, {"id": "U1-5", "unit": 1, "num": 5, "stem": "As public universities face deep budget cuts, many administrations ______ on student support services and faculty hiring, to the long-term detriment of academic quality.", "options": ["cut corners", "commend", "disgorge", "detonate"], "answerIndex": 0, "translation": "随着公立大学面临大幅预算削减，许多校方管理层在学生支持服务和教师招聘上偷工减料，长远来看损害了学术质量。", "explanation": "`cut corners` 指“走捷径、偷工减料、图省钱凑合”；主语 `administrations` 为复数，用一般现在时原形即可。", "translationHtml": "随着公立大学面临大幅预算削减，许多校方管理层在学生支持服务和教师招聘上偷工减料，长远来看损害了学术质量。", "explanationHtml": "<code>cut corners</code> 指“走捷径、偷工减料、图省钱凑合”；主语 <code>administrations</code> 为复数，用一般现在时原形即可。", "stemHtml": "As public universities face deep budget cuts, many administrations <span class=\"blank\">______</span> on student support services and faculty hiring, to the long-term detriment of academic quality."}, {"id": "U1-6", "unit": 1, "num": 6, "stem": "Afraid of offending students raised on praise and validation, many professors ______ their criticism of weak student work, avoiding direct and honest feedback.", "options": ["disgorge", "detonate", "commend", "mince"], "answerIndex": 3, "translation": "由于害怕冒犯那些在赞美与肯定中长大的学生，许多教授在批评敷衍的作业时措辞委婉，回避直接坦诚的反馈。", "explanation": "`mince` 本义是“把肉剁碎”（课文14段原义），在 `mince words / criticism` 中引申为“（为怕得罪人而）说话吞吞吐吐、委婉含糊”。", "translationHtml": "由于害怕冒犯那些在赞美与肯定中长大的学生，许多教授在批评敷衍的作业时措辞委婉，回避直接坦诚的反馈。", "explanationHtml": "<code>mince</code> 本义是“把肉剁碎”（课文14段原义），在 <code>mince words / criticism</code> 中引申为“（为怕得罪人而）说话吞吞吐吐、委婉含糊”。", "stemHtml": "Afraid of offending students raised on praise and validation, many professors <span class=\"blank\">______</span> their criticism of weak student work, avoiding direct and honest feedback."}, {"id": "U1-7", "unit": 1, "num": 7, "stem": "The experience of being publicly challenged by a professor can cause profound ______ in students accustomed to easy, entertaining classes that never push them outside their comfort zone.", "options": ["discomfiture", "temerity", "wherewithal", "assimilation"], "answerIndex": 0, "translation": "习惯了轻松、娱乐化课堂且从未被逼出舒适区的学生，一旦在公开场合受到教授的质疑，可能会感到极度窘迫不安。", "explanation": "**高危词性转换！** 词库给的是动词 `discomfit`（使不安），但空格位于形容词 `profound` 之后作 `cause` 的宾语，必须转为名词 `discomfiture`。", "translationHtml": "习惯了轻松、娱乐化课堂且从未被逼出舒适区的学生，一旦在公开场合受到教授的质疑，可能会感到极度窘迫不安。", "explanationHtml": "<strong>高危词性转换！</strong> 词库给的是动词 <code>discomfit</code>（使不安），但空格位于形容词 <code>profound</code> 之后作 <code>cause</code> 的宾语，必须转为名词 <code>discomfiture</code>。", "stemHtml": "The experience of being publicly challenged by a professor can cause profound <span class=\"blank\">______</span> in students accustomed to easy, entertaining classes that never push them outside their comfort zone."}, {"id": "U1-8", "unit": 1, "num": 8, "stem": "The dominant ______ of consumerism has reshaped higher education from a site of intellectual inquiry into a service industry catering to student \"customers.\"", "options": ["goad", "grit", "ethos", "precept"], "answerIndex": 2, "translation": "占主导地位的消费主义风气，已将高等教育从思想探究的殿堂重塑为迎合学生“顾客”的服务业。", "explanation": "`ethos` 指某一群体、制度或时代普遍信奉的“精神特质、风气、价值观”。", "translationHtml": "占主导地位的消费主义风气，已将高等教育从思想探究的殿堂重塑为迎合学生“顾客”的服务业。", "explanationHtml": "<code>ethos</code> 指某一群体、制度或时代普遍信奉的“精神特质、风气、价值观”。", "stemHtml": "The dominant <span class=\"blank\">______</span> of consumerism has reshaped higher education from a site of intellectual inquiry into a service industry catering to student &quot;customers.&quot;"}, {"id": "U1-9", "unit": 1, "num": 9, "stem": "Before the culture wars, few students had the ______ to openly question the authority of the Western literary canon or challenge its underlying assumptions.", "options": ["temerity", "discomfiture", "wherewithal", "assimilation"], "answerIndex": 0, "translation": "在文化战争爆发前，几乎没有学生胆敢公开质疑西方文学经典的权威，或挑战其背后的预设前提。", "explanation": "固定搭配 `have the temerity to do sth.`（竟然敢/鲁莽地去做某事），指不顾后果的大胆举动。", "translationHtml": "在文化战争爆发前，几乎没有学生胆敢公开质疑西方文学经典的权威，或挑战其背后的预设前提。", "explanationHtml": "固定搭配 <code>have the temerity to do sth.</code>（竟然敢/鲁莽地去做某事），指不顾后果的大胆举动。", "stemHtml": "Before the culture wars, few students had the <span class=\"blank\">______</span> to openly question the authority of the Western literary canon or challenge its underlying assumptions."}, {"id": "U1-10", "unit": 1, "num": 10, "stem": "Mass higher education continues to ______ thousands of graduates each year, even as the labor market fails to absorb the growing number of degree-holders.", "options": ["mince", "detonate", "disgorge", "commend"], "answerIndex": 2, "translation": "尽管劳动力市场无法吸纳日益增多的学位持有者，大众化高等教育每年仍在源源不断地向外输送数以千计的毕业生。", "explanation": "`continues to` 后接动词原形；`disgorge` 生动指代车厢、大楼或机构“大批涌出、吐出”。", "translationHtml": "尽管劳动力市场无法吸纳日益增多的学位持有者，大众化高等教育每年仍在源源不断地向外输送数以千计的毕业生。", "explanationHtml": "<code>continues to</code> 后接动词原形；<code>disgorge</code> 生动指代车厢、大楼或机构“大批涌出、吐出”。", "stemHtml": "Mass higher education continues to <span class=\"blank\">______</span> thousands of graduates each year, even as the labor market fails to absorb the growing number of degree-holders."}, {"id": "U1-11", "unit": 1, "num": 11, "stem": "True intellectual growth often happens in ______ ways, away from the spotlight of grades, rankings and public recognition.", "options": ["discreet", "speculative", "salient", "protracted"], "answerIndex": 0, "translation": "真正的思想成长往往以低调内敛的方式发生，远离成绩、排名和公众认可的聚光灯。", "explanation": "`discreet` 意为“谨慎的、低调不张扬的”，常与 *away from the spotlight* 呼应；注意区分形近词 `discrete`（分离的、不连续的）。", "translationHtml": "真正的思想成长往往以低调内敛的方式发生，远离成绩、排名和公众认可的聚光灯。", "explanationHtml": "<code>discreet</code> 意为“谨慎的、低调不张扬的”，常与 *away from the spotlight* 呼应；注意区分形近词 <code>discrete</code>（分离的、不连续的）。", "stemHtml": "True intellectual growth often happens in <span class=\"blank\">______</span> ways, away from the spotlight of grades, rankings and public recognition."}, {"id": "U1-12", "unit": 1, "num": 12, "stem": "The central ______ of liberal education, as Edmundson argues, is that learning should transform the self, not merely confirm one's pre-existing beliefs and identity.", "options": ["precept", "grit", "ethos", "goad"], "answerIndex": 0, "translation": "正如埃德蒙森所主张的，博雅教育的核心信条在于：学习应当重塑自我，而不仅仅是印证一个人既有的信仰与身份。", "explanation": "`precept` 指指导行为或思想的“准则、格言、信条”，后接 `that` 引导的表语从句具体阐释其内容。", "translationHtml": "正如埃德蒙森所主张的，博雅教育的核心信条在于：学习应当重塑自我，而不仅仅是印证一个人既有的信仰与身份。", "explanationHtml": "<code>precept</code> 指指导行为或思想的“准则、格言、信条”，后接 <code>that</code> 引导的表语从句具体阐释其内容。", "stemHtml": "The central <span class=\"blank\">______</span> of liberal education, as Edmundson argues, is that learning should transform the self, not merely confirm one&#x27;s pre-existing beliefs and identity."}, {"id": "U1-13", "unit": 1, "num": 13, "stem": "The 1980s campus culture wars were a period ______ with ideological conflicts over identity, representation, and the very purpose of the university.", "options": ["discreet", "salient", "consequential", "fraught"], "answerIndex": 3, "translation": "20世纪80年代的校园文化战争是一个充满意识形态冲突的时期，争议围绕着身份认同、话语代表权以及大学的根本宗旨展开。", "explanation": "固定搭配 `be fraught with...`（充满……忧虑、危险或冲突），此处为形容词短语作后置定语修饰 `a period`。", "translationHtml": "20世纪80年代的校园文化战争是一个充满意识形态冲突的时期，争议围绕着身份认同、话语代表权以及大学的根本宗旨展开。", "explanationHtml": "固定搭配 <code>be fraught with...</code>（充满……忧虑、危险或冲突），此处为形容词短语作后置定语修饰 <code>a period</code>。", "stemHtml": "The 1980s campus culture wars were a period <span class=\"blank\">______</span> with ideological conflicts over identity, representation, and the very purpose of the university."}, {"id": "U1-14", "unit": 1, "num": 14, "stem": "The debate over \"political correctness\" on campus has become so ______ that many scholars now avoid the topic entirely to avoid professional repercussions.", "options": ["discreet", "salient", "protracted", "speculative"], "answerIndex": 2, "translation": "校园里关于“政治正确”的争论已变得如此旷日持久，以至于许多学者现在为了避免职业上的负面影响而完全回避这一话题。", "explanation": "`protracted` 意为“拖延很长时间的、旷日持久的”，放在 `so... that...` 句型中修饰 `debate`。", "translationHtml": "校园里关于“政治正确”的争论已变得如此旷日持久，以至于许多学者现在为了避免职业上的负面影响而完全回避这一话题。", "explanationHtml": "<code>protracted</code> 意为“拖延很长时间的、旷日持久的”，放在 <code>so... that...</code> 句型中修饰 <code>debate</code>。", "stemHtml": "The debate over &quot;political correctness&quot; on campus has become so <span class=\"blank\">______</span> that many scholars now avoid the topic entirely to avoid professional repercussions."}, {"id": "U1-15", "unit": 1, "num": 15, "stem": "Critics argue that elite universities now have the financial ______ to pursue lavish amenities and luxury facilities rather than focus on their core academic mission.", "options": ["temerity", "wherewithal", "ethos", "grit"], "answerIndex": 1, "translation": "批评者认为，精英大学如今拥有充裕的财力去建造奢华的生活设施和豪华场馆，而不是专注于其核心学术使命。", "explanation": "`wherewithal`（不可数名词）指做成某事所需的“资金、财力、手段”，常构成 `the financial wherewithal to do sth.`。", "translationHtml": "批评者认为，精英大学如今拥有充裕的财力去建造奢华的生活设施和豪华场馆，而不是专注于其核心学术使命。", "explanationHtml": "<code>wherewithal</code>（不可数名词）指做成某事所需的“资金、财力、手段”，常构成 <code>the financial wherewithal to do sth.</code>。", "stemHtml": "Critics argue that elite universities now have the financial <span class=\"blank\">______</span> to pursue lavish amenities and luxury facilities rather than focus on their core academic mission."}, {"id": "U1-16", "unit": 1, "num": 16, "stem": "Many early predictions about the death of the liberal arts proved highly ______, as humanities enrollments have remained surprisingly resilient despite decades of doomsaying.", "options": ["consequential", "protracted", "speculative", "fraught"], "answerIndex": 2, "translation": "许多早期关于人文学科消亡的预言后来被证明纯属臆测，因为尽管几十年来唱衰声不断，人文学科的入学人数依然出人意料地坚挺。", "explanation": "`speculative` 既可指“思辨的”（如课文中形容弗洛伊德），也可指“推测性的、缺乏实据的”，此处与 `predictions` 及后文转折呼应。", "translationHtml": "许多早期关于人文学科消亡的预言后来被证明纯属臆测，因为尽管几十年来唱衰声不断，人文学科的入学人数依然出人意料地坚挺。", "explanationHtml": "<code>speculative</code> 既可指“思辨的”（如课文中形容弗洛伊德），也可指“推测性的、缺乏实据的”，此处与 <code>predictions</code> 及后文转折呼应。", "stemHtml": "Many early predictions about the death of the liberal arts proved highly <span class=\"blank\">______</span>, as humanities enrollments have remained surprisingly resilient despite decades of doomsaying."}, {"id": "U1-17", "unit": 1, "num": 17, "stem": "The shift from liberal education to vocational training is highly ______ for students: it narrows their intellectual horizons and limits their long-term adaptability.", "options": ["consequential", "discreet", "speculative", "protracted"], "answerIndex": 0, "translation": "从博雅教育向职业培训的转变对学生而言影响深远：它收窄了他们的思想视野，并限制了他们的长期适应能力。", "explanation": "`consequential` 意为“重大的、有重要后果的”（`be consequential for...`），切忌误译为“有结果的”。", "translationHtml": "从博雅教育向职业培训的转变对学生而言影响深远：它收窄了他们的思想视野，并限制了他们的长期适应能力。", "explanationHtml": "<code>consequential</code> 意为“重大的、有重要后果的”（<code>be consequential for...</code>），切忌误译为“有结果的”。", "stemHtml": "The shift from liberal education to vocational training is highly <span class=\"blank\">______</span> for students: it narrows their intellectual horizons and limits their long-term adaptability."}, {"id": "U1-18", "unit": 1, "num": 18, "stem": "The pressure to get good grades and secure high-paying jobs acts as a constant ______ to students, pushing them to prioritize career outcomes over genuine intellectual curiosity.", "options": ["goad", "grit", "precept", "ethos"], "answerIndex": 0, "translation": "拿高分和找高薪工作的压力就像一根时刻抽打学生的鞭子，迫使他们把职业结果置于真正的好奇心之上。", "explanation": "`goad` 原义是赶牛的刺棒，作名词比喻“不断驱策、刺激某人的事物”（`act as a goad to sb.`）。", "translationHtml": "拿高分和找高薪工作的压力就像一根时刻抽打学生的鞭子，迫使他们把职业结果置于真正的好奇心之上。", "explanationHtml": "<code>goad</code> 原义是赶牛的刺棒，作名词比喻“不断驱策、刺激某人的事物”（<code>act as a goad to sb.</code>）。", "stemHtml": "The pressure to get good grades and secure high-paying jobs acts as a constant <span class=\"blank\">______</span> to students, pushing them to prioritize career outcomes over genuine intellectual curiosity."}, {"id": "U1-19", "unit": 1, "num": 19, "stem": "Educators who prioritize depth over breadth are widely ______ by students who seek meaningful, transformative learning experiences.", "options": ["detonated", "disgorged", "commended", "minced"], "answerIndex": 2, "translation": "那些重深度甚于重广度的教育者，广受追求有意义、能带来蜕变的学习体验的学生们的称赞。", "explanation": "`commend` 意为“称赞、嘉许”；句中有 `are widely ... by students`，须用被动语态过去分词 `commended`（注意双写 `m`）。", "translationHtml": "那些重深度甚于重广度的教育者，广受追求有意义、能带来蜕变的学习体验的学生们的称赞。", "explanationHtml": "<code>commend</code> 意为“称赞、嘉许”；句中有 <code>are widely ... by students</code>，须用被动语态过去分词 <code>commended</code>（注意双写 <code>m</code>）。", "stemHtml": "Educators who prioritize depth over breadth are widely <span class=\"blank\">______</span> by students who seek meaningful, transformative learning experiences."}, {"id": "U2-1", "unit": 2, "num": 1, "stem": "When Virginia Woolf delivered the speech in 1931, the legal, medical and academic ______ were still almost entirely male-dominated, with women making up barely a fraction of professionals.", "options": ["occupations", "whiles", "plucks", "trances"], "answerIndex": 0, "translation": "1931年弗吉尼亚·伍尔夫发表这篇演讲时，法律、医学和学术界这些职业几乎仍完全由男性主导，女性在专业人士中仅占微乎其微的比例。", "explanation": "`occupation` 指“职业、行业”；前面并列修饰语为 `legal, medical and academic` 三个领域且系动词是 `were`，**必须用复数 `occupations`**。", "translationHtml": "1931年弗吉尼亚·伍尔夫发表这篇演讲时，法律、医学和学术界这些职业几乎仍完全由男性主导，女性在专业人士中仅占微乎其微的比例。", "explanationHtml": "<code>occupation</code> 指“职业、行业”；前面并列修饰语为 <code>legal, medical and academic</code> 三个领域且系动词是 <code>were</code>，<strong>必须用复数 <code>occupations</code></strong>。", "stemHtml": "When Virginia Woolf delivered the speech in 1931, the legal, medical and academic <span class=\"blank\">______</span> were still almost entirely male-dominated, with women making up barely a fraction of professionals."}, {"id": "U2-2", "unit": 2, "num": 2, "stem": "The Victorian cult of \"the angel in the house\" ______ a powerful invisible norm that pressured women to prioritize domestic duties over personal ambition.", "options": ["submerged", "flattered", "constituted", "impeded"], "answerIndex": 2, "translation": "维多利亚时代对“屋里的天使”的崇拜构成了一种强大的无形规范，迫使女性将家庭职责置于个人抱负之上。", "explanation": "`constitute` 意为“构成、形成”；讲述维多利亚时代的历史背景，用一般过去时 `constituted`。", "translationHtml": "维多利亚时代对“屋里的天使”的崇拜构成了一种强大的无形规范，迫使女性将家庭职责置于个人抱负之上。", "explanationHtml": "<code>constitute</code> 意为“构成、形成”；讲述维多利亚时代的历史背景，用一般过去时 <code>constituted</code>。", "stemHtml": "The Victorian cult of &quot;the angel in the house&quot; <span class=\"blank\">______</span> a powerful invisible norm that pressured women to prioritize domestic duties over personal ambition."}, {"id": "U2-3", "unit": 2, "num": 3, "stem": "Deeply entrenched social expectations effectively ______ women from pursuing professional careers, confining most of them to the private sphere of home and family.", "options": ["constituted", "impeded", "conciliated", "submerged"], "answerIndex": 1, "translation": "根深蒂固的社会期望有效地阻碍了女性追求职业生涯，将她们中的大多数人禁锢在家庭这一私人领域中。", "explanation": "固定搭配 `impede sb. from doing sth.`（阻碍某人做某事），结合语境用过去式 `impeded`。", "translationHtml": "根深蒂固的社会期望有效地阻碍了女性追求职业生涯，将她们中的大多数人禁锢在家庭这一私人领域中。", "explanationHtml": "固定搭配 <code>impede sb. from doing sth.</code>（阻碍某人做某事），结合语境用过去式 <code>impeded</code>。", "stemHtml": "Deeply entrenched social expectations effectively <span class=\"blank\">______</span> women from pursuing professional careers, confining most of them to the private sphere of home and family."}, {"id": "U2-4", "unit": 2, "num": 4, "stem": "For generations of middle-class married women, endless household routines and emotional labour ______ their individual creative desires almost completely.", "options": ["constituted", "submerged", "impeded", "flattered"], "answerIndex": 1, "translation": "对于世世代代的中产阶级已婚女性而言，无休止的家务琐事与情感劳动几乎彻底淹没了她们个人的创作欲望。", "explanation": "`submerge` 意为“淹没、使沉入水底/压制”，此处主语为过去语境下的琐事与劳动，用过去式 `submerged`。", "translationHtml": "对于世世代代的中产阶级已婚女性而言，无休止的家务琐事与情感劳动几乎彻底淹没了她们个人的创作欲望。", "explanationHtml": "<code>submerge</code> 意为“淹没、使沉入水底/压制”，此处主语为过去语境下的琐事与劳动，用过去式 <code>submerged</code>。", "stemHtml": "For generations of middle-class married women, endless household routines and emotional labour <span class=\"blank\">______</span> their individual creative desires almost completely."}, {"id": "U2-5", "unit": 2, "num": 5, "stem": "The enforced passivity and lack of purpose in women's domestic lives often led to a kind of spiritual ______, leaving many feeling hollow and unfulfilled.", "options": ["lethargy", "occupation", "pluck", "trance"], "answerIndex": 0, "translation": "女性家庭生活中被迫的顺从与目标的缺失，往往导致一种精神上的倦怠麻木，让许多人感到空虚而失落。", "explanation": "`spiritual lethargy` 指精神上的“无精打采、倦怠萎靡”，作介词 `to` 的宾语。", "translationHtml": "女性家庭生活中被迫的顺从与目标的缺失，往往导致一种精神上的倦怠麻木，让许多人感到空虚而失落。", "explanationHtml": "<code>spiritual lethargy</code> 指精神上的“无精打采、倦怠萎靡”，作介词 <code>to</code> 的宾语。", "stemHtml": "The enforced passivity and lack of purpose in women&#x27;s domestic lives often led to a kind of spiritual <span class=\"blank\">______</span>, leaving many feeling hollow and unfulfilled."}, {"id": "U2-6", "unit": 2, "num": 6, "stem": "Early women writers often felt compelled to ______ public taste by adopting a modest, unassertive narrative voice, for fear of being judged \"unwomanly.\"", "options": ["impede", "conciliate", "constitute", "submerge"], "answerIndex": 1, "translation": "早期的女性作家常常感到不得不采用谦卑、不张扬的叙事口吻去迎合公众品味，生怕被评价为“不像女人”。", "explanation": "`conciliate` 意为“安抚、平息、曲意迎合”，位于 `compelled to` 后用动词原形。", "translationHtml": "早期的女性作家常常感到不得不采用谦卑、不张扬的叙事口吻去迎合公众品味，生怕被评价为“不像女人”。", "explanationHtml": "<code>conciliate</code> 意为“安抚、平息、曲意迎合”，位于 <code>compelled to</code> 后用动词原形。", "stemHtml": "Early women writers often felt compelled to <span class=\"blank\">______</span> public taste by adopting a modest, unassertive narrative voice, for fear of being judged &quot;unwomanly.&quot;"}, {"id": "U2-7", "unit": 2, "num": 7, "stem": "The idealized \"angel in the house\" figure taught women to ______ those around them, always putting others' comfort and approval before their own needs.", "options": ["submerge", "impede", "constitute", "flatter"], "answerIndex": 3, "translation": "被理想化的“屋里的天使”形象教导女性去奉承讨好周围的人，总是把他人的舒适和认可放在自己的需求之前。", "explanation": "`flatter` 意为“奉承、谄媚、讨好”，对应课文中天使的低语 *flatter; deceive*。", "translationHtml": "被理想化的“屋里的天使”形象教导女性去奉承讨好周围的人，总是把他人的舒适和认可放在自己的需求之前。", "explanationHtml": "<code>flatter</code> 意为“奉承、谄媚、讨好”，对应课文中天使的低语 *flatter; deceive*。", "stemHtml": "The idealized &quot;angel in the house&quot; figure taught women to <span class=\"blank\">______</span> those around them, always putting others&#x27; comfort and approval before their own needs."}, {"id": "U2-8", "unit": 2, "num": 8, "stem": "It took remarkable intellectual courage and moral ______ for a woman to enter the all-male literary profession and claim authority as a writer in Woolf's era.", "options": ["occupation", "trance", "lethargy", "pluck"], "answerIndex": 3, "translation": "在伍尔夫的时代，一名女性要踏入清一色男性的文学界并确立作家的权威，需要非凡的思想勇气与道德胆识。", "explanation": "**一词多义注意！** 课文中 `pluck` 作动词表“掏出/拔去”，而此处与 `courage` 并列作宾语，必须理解为其**名词义“勇气、魄力”**。", "translationHtml": "在伍尔夫的时代，一名女性要踏入清一色男性的文学界并确立作家的权威，需要非凡的思想勇气与道德胆识。", "explanationHtml": "<strong>一词多义注意！</strong> 课文中 <code>pluck</code> 作动词表“掏出/拔去”，而此处与 <code>courage</code> 并列作宾语，必须理解为其<strong>名词义“勇气、魄力”</strong>。", "stemHtml": "It took remarkable intellectual courage and moral <span class=\"blank\">______</span> for a woman to enter the all-male literary profession and claim authority as a writer in Woolf&#x27;s era."}, {"id": "U2-9", "unit": 2, "num": 9, "stem": "Woolf describes how, in moments of deep creative absorption, a writer can slip into a kind of ______ where self-consciousness and self-criticism fall away.", "options": ["trance", "occupation", "lethargy", "pluck"], "answerIndex": 0, "translation": "伍尔夫描述了作家在全神贯注进行创作的时刻，如何进入一种忘我出神的恍惚状态——在那种状态下，自我意识与自我批判都会消退。", "explanation": "`a state of trance / slip into a trance` 为固定搭配，指艺术创作时忘我的“入迷、出神状态”。", "translationHtml": "伍尔夫描述了作家在全神贯注进行创作的时刻，如何进入一种忘我出神的恍惚状态——在那种状态下，自我意识与自我批判都会消退。", "explanationHtml": "<code>a state of trance / slip into a trance</code> 为固定搭配，指艺术创作时忘我的“入迷、出神状态”。", "stemHtml": "Woolf describes how, in moments of deep creative absorption, a writer can slip into a kind of <span class=\"blank\">______</span> where self-consciousness and self-criticism fall away."}, {"id": "U2-10", "unit": 2, "num": 10, "stem": "Woolf notes that the \"angel in the house\" figure — the inner voice of gendered expectation — haunts women writers ______, reappearing even when they think they have killed it off.", "options": ["quietly", "reluctantly", "deliberately", "perpetually"], "answerIndex": 3, "translation": "伍尔夫指出，“屋里的天使”这一形象——即性别期待的内在声音——永无休止地缠绕着女作家，哪怕她们以为自己已经杀死了她，她仍会卷土重来。", "explanation": "**高危词性转换！** 空格位于动词 `haunts` 之后作状语修饰动词，**必须将词库形容词 `perpetual` 改为副词 `perpetually`**。", "translationHtml": "伍尔夫指出，“屋里的天使”这一形象——即性别期待的内在声音——永无休止地缠绕着女作家，哪怕她们以为自己已经杀死了她，她仍会卷土重来。", "explanationHtml": "<strong>高危词性转换！</strong> 空格位于动词 <code>haunts</code> 之后作状语修饰动词，<strong>必须将词库形容词 <code>perpetual</code> 改为副词 <code>perpetually</code></strong>。", "stemHtml": "Woolf notes that the &quot;angel in the house&quot; figure — the inner voice of gendered expectation — haunts women writers <span class=\"blank\">______</span>, reappearing even when they think they have killed it off."}, {"id": "U2-11", "unit": 2, "num": 11, "stem": "In fleeting ______ of quiet snatched between cooking, cleaning and caring for children, many women writers of the era produced their most profound work in fragments.", "options": ["whiles", "occupations", "lethargies", "trances"], "answerIndex": 0, "translation": "在做饭、打扫和照料孩子的间隙抢出来的短暂宁静片刻里，那个时代的许多女作家断断续续地创作出了她们最深刻的作品。", "explanation": "`whiles` 为名词复数，意为“（短暂的）一段时间、片刻”，与 `fleeting`（转瞬即逝的）搭配贴切。", "translationHtml": "在做饭、打扫和照料孩子的间隙抢出来的短暂宁静片刻里，那个时代的许多女作家断断续续地创作出了她们最深刻的作品。", "explanationHtml": "<code>whiles</code> 为名词复数，意为“（短暂的）一段时间、片刻”，与 <code>fleeting</code>（转瞬即逝的）搭配贴切。", "stemHtml": "In fleeting <span class=\"blank\">______</span> of quiet snatched between cooking, cleaning and caring for children, many women writers of the era produced their most profound work in fragments."}, {"id": "U3-1", "unit": 3, "num": 1, "stem": "In summer, the dense foliage seems to ______ in the overwhelming heat, while a sudden summer downpour leaves a sharp, fresh sting in the thin, dry air.", "options": ["disperse", "writhe", "pervade", "brood"], "answerIndex": 1, "translation": "对基奥瓦人而言，雨山是一座深深镌刻在集体记忆中的神圣地标。夏天，浓密的枝叶仿佛在酷热中扭动；而突如其来的夏日暴雨，则在稀薄干燥的空气中留下一股凛冽清新的刺激感。到了冬天，一场猛烈的暴风雪会毫无征兆地席卷平原，掩埋荒草，考验着每一个生灵。", "explanation": "`writhe` 扭动，接在 `seems to` 后用原形", "translationHtml": "对基奥瓦人而言，雨山是一座深深镌刻在集体记忆中的神圣地标。夏天，浓密的枝叶仿佛在酷热中扭动；而突如其来的夏日暴雨，则在稀薄干燥的空气中留下一股凛冽清新的刺激感。到了冬天，一场猛烈的暴风雪会毫无征兆地席卷平原，掩埋荒草，考验着每一个生灵。", "explanationHtml": "<code>writhe</code> 扭动，接在 <code>seems to</code> 后用原形", "stemHtml": "In summer, the dense foliage seems to <span class=\"blank\">______</span> in the overwhelming heat, while a sudden summer downpour leaves a sharp, fresh sting in the thin, dry air."}, {"id": "U3-2", "unit": 3, "num": 2, "stem": "In summer, the dense foliage seems to writhe in the overwhelming heat, while a sudden summer downpour leaves a sharp, fresh ______ in the thin, dry air.", "options": ["sting", "cleavage", "disposition", "wake"], "answerIndex": 0, "translation": "对基奥瓦人而言，雨山是一座深深镌刻在集体记忆中的神圣地标。夏天，浓密的枝叶仿佛在酷热中扭动；而突如其来的夏日暴雨，则在稀薄干燥的空气中留下一股凛冽清新的刺激感。到了冬天，一场猛烈的暴风雪会毫无征兆地席卷平原，掩埋荒草，考验着每一个生灵。", "explanation": "`sting` 此处作名词，接在 `a sharp, fresh` 后表暴雨带来的“凛冽刺痛感”", "translationHtml": "对基奥瓦人而言，雨山是一座深深镌刻在集体记忆中的神圣地标。夏天，浓密的枝叶仿佛在酷热中扭动；而突如其来的夏日暴雨，则在稀薄干燥的空气中留下一股凛冽清新的刺激感。到了冬天，一场猛烈的暴风雪会毫无征兆地席卷平原，掩埋荒草，考验着每一个生灵。", "explanationHtml": "<code>sting</code> 此处作名词，接在 <code>a sharp, fresh</code> 后表暴雨带来的“凛冽刺痛感”", "stemHtml": "In summer, the dense foliage seems to writhe in the overwhelming heat, while a sudden summer downpour leaves a sharp, fresh <span class=\"blank\">______</span> in the thin, dry air."}, {"id": "U3-3", "unit": 3, "num": 3, "stem": "In winter, a brutal ______ can sweep across the plain without warning, burying the grass and testing every living thing.", "options": ["cleavage", "blizzard", "wake", "sacrifice"], "answerIndex": 1, "translation": "对基奥瓦人而言，雨山是一座深深镌刻在集体记忆中的神圣地标。夏天，浓密的枝叶仿佛在酷热中扭动；而突如其来的夏日暴雨，则在稀薄干燥的空气中留下一股凛冽清新的刺激感。到了冬天，一场猛烈的暴风雪会毫无征兆地席卷平原，掩埋荒草，考验着每一个生灵。", "explanation": "`blizzard` 暴风雪，对应 `In winter`", "translationHtml": "对基奥瓦人而言，雨山是一座深深镌刻在集体记忆中的神圣地标。夏天，浓密的枝叶仿佛在酷热中扭动；而突如其来的夏日暴雨，则在稀薄干燥的空气中留下一股凛冽清新的刺激感。到了冬天，一场猛烈的暴风雪会毫无征兆地席卷平原，掩埋荒草，考验着每一个生灵。", "explanationHtml": "<code>blizzard</code> 暴风雪，对应 <code>In winter</code>", "stemHtml": "In winter, a brutal <span class=\"blank\">______</span> can sweep across the plain without warning, burying the grass and testing every living thing."}, {"id": "U3-4", "unit": 3, "num": 4, "stem": "The Kiowas' migration from the Rocky Mountains to the Great Plains marked the dawn of their golden age, yet it also created an unbridgeable ______ between their mountain past and their plains identity.", "options": ["sacrifice", "disposition", "cleavage", "blizzard"], "answerIndex": 2, "translation": "基奥瓦人从落基山脉向大平原的迁徙标志着他们黄金时代的黎明，但也在他们的山地过去与平原身份之间划出了一道无法弥合的鸿沟。这种新的游牧生活既催生了极大的自豪感，也带来了信仰体系的深刻变革。他们文化的核心是太阳舞——这一仪式要求部落的每位成员都全心投入并甘愿奉献。", "explanation": "`cleavage` 裂痕/鸿沟，与 `unbridgeable ... between A and B` 搭配", "translationHtml": "基奥瓦人从落基山脉向大平原的迁徙标志着他们黄金时代的黎明，但也在他们的山地过去与平原身份之间划出了一道无法弥合的鸿沟。这种新的游牧生活既催生了极大的自豪感，也带来了信仰体系的深刻变革。他们文化的核心是太阳舞——这一仪式要求部落的每位成员都全心投入并甘愿奉献。", "explanationHtml": "<code>cleavage</code> 裂痕/鸿沟，与 <code>unbridgeable ... between A and B</code> 搭配", "stemHtml": "The Kiowas&#x27; migration from the Rocky Mountains to the Great Plains marked the dawn of their golden age, yet it also created an unbridgeable <span class=\"blank\">______</span> between their mountain past and their plains identity."}, {"id": "U3-5", "unit": 3, "num": 5, "stem": "This new nomadic life ______ both great pride and a profound transformation of their belief system.", "options": ["impaled", "engendered", "pervaded", "dispersed"], "answerIndex": 1, "translation": "基奥瓦人从落基山脉向大平原的迁徙标志着他们黄金时代的黎明，但也在他们的山地过去与平原身份之间划出了一道无法弥合的鸿沟。这种新的游牧生活既催生了极大的自豪感，也带来了信仰体系的深刻变革。他们文化的核心是太阳舞——这一仪式要求部落的每位成员都全心投入并甘愿奉献。", "explanation": "`engendered` 产生/催生，历史叙事**须用过去式**", "translationHtml": "基奥瓦人从落基山脉向大平原的迁徙标志着他们黄金时代的黎明，但也在他们的山地过去与平原身份之间划出了一道无法弥合的鸿沟。这种新的游牧生活既催生了极大的自豪感，也带来了信仰体系的深刻变革。他们文化的核心是太阳舞——这一仪式要求部落的每位成员都全心投入并甘愿奉献。", "explanationHtml": "<code>engendered</code> 产生/催生，历史叙事<strong>须用过去式</strong>", "stemHtml": "This new nomadic life <span class=\"blank\">______</span> both great pride and a profound transformation of their belief system."}, {"id": "U3-6", "unit": 3, "num": 6, "stem": "At the heart of their culture stood the Sun Dance, a ritual that demanded total devotion and willing ______ from every member of the tribe.", "options": ["disposition", "sacrifice", "wake", "cleavage"], "answerIndex": 1, "translation": "基奥瓦人从落基山脉向大平原的迁徙标志着他们黄金时代的黎明，但也在他们的山地过去与平原身份之间划出了一道无法弥合的鸿沟。这种新的游牧生活既催生了极大的自豪感，也带来了信仰体系的深刻变革。他们文化的核心是太阳舞——这一仪式要求部落的每位成员都全心投入并甘愿奉献。", "explanation": "`sacrifice` 牺牲/献祭，作 `demanded` 的宾语", "translationHtml": "基奥瓦人从落基山脉向大平原的迁徙标志着他们黄金时代的黎明，但也在他们的山地过去与平原身份之间划出了一道无法弥合的鸿沟。这种新的游牧生活既催生了极大的自豪感，也带来了信仰体系的深刻变革。他们文化的核心是太阳舞——这一仪式要求部落的每位成员都全心投入并甘愿奉献。", "explanationHtml": "<code>sacrifice</code> 牺牲/献祭，作 <code>demanded</code> 的宾语", "stemHtml": "At the heart of their culture stood the Sun Dance, a ritual that demanded total devotion and willing <span class=\"blank\">______</span> from every member of the tribe."}, {"id": "U3-7", "unit": 3, "num": 7, "stem": "Before the ceremony concluded, government soldiers rode in to ______ the gathering.", "options": ["disperse", "brood", "writhe", "pervade"], "answerIndex": 0, "translation": "最后一次太阳舞于1887年举行。由于野牛已遭灭绝，他们只好在圣柱上挂了一张破旧的牛皮作为替代。仪式尚未结束，政府士兵便骑马赶来驱散了聚会。圣柱被遗弃在烈日下任其腐烂。旧日的生活方式并非在戏剧性的高潮中消亡，而是悄然逝于一场晦暗不明、无人铭记的死亡，只留下一道绵延数代、挥之不去的悲伤余波。", "explanation": "`disperse` 驱散，`to` 后接原形", "translationHtml": "最后一次太阳舞于1887年举行。由于野牛已遭灭绝，他们只好在圣柱上挂了一张破旧的牛皮作为替代。仪式尚未结束，政府士兵便骑马赶来驱散了聚会。圣柱被遗弃在烈日下任其腐烂。旧日的生活方式并非在戏剧性的高潮中消亡，而是悄然逝于一场晦暗不明、无人铭记的死亡，只留下一道绵延数代、挥之不去的悲伤余波。", "explanationHtml": "<code>disperse</code> 驱散，<code>to</code> 后接原形", "stemHtml": "Before the ceremony concluded, government soldiers rode in to <span class=\"blank\">______</span> the gathering."}, {"id": "U3-8", "unit": 3, "num": 8, "stem": "The old way of life did not die in a dramatic climax; it slipped away in an ______, unmarked death, leaving only a faint, persistent wake of grief that lasted for generations.", "options": ["opaque", "infirm", "abject", "salient"], "answerIndex": 0, "translation": "最后一次太阳舞于1887年举行。由于野牛已遭灭绝，他们只好在圣柱上挂了一张破旧的牛皮作为替代。仪式尚未结束，政府士兵便骑马赶来驱散了聚会。圣柱被遗弃在烈日下任其腐烂。旧日的生活方式并非在戏剧性的高潮中消亡，而是悄然逝于一场晦暗不明、无人铭记的死亡，只留下一道绵延数代、挥之不去的悲伤余波。", "explanation": "`opaque` 晦暗不明的，冠词 `an` 提示以元音开头且与 `unmarked` 并列", "translationHtml": "最后一次太阳舞于1887年举行。由于野牛已遭灭绝，他们只好在圣柱上挂了一张破旧的牛皮作为替代。仪式尚未结束，政府士兵便骑马赶来驱散了聚会。圣柱被遗弃在烈日下任其腐烂。旧日的生活方式并非在戏剧性的高潮中消亡，而是悄然逝于一场晦暗不明、无人铭记的死亡，只留下一道绵延数代、挥之不去的悲伤余波。", "explanationHtml": "<code>opaque</code> 晦暗不明的，冠词 <code>an</code> 提示以元音开头且与 <code>unmarked</code> 并列", "stemHtml": "The old way of life did not die in a dramatic climax; it slipped away in an <span class=\"blank\">______</span>, unmarked death, leaving only a faint, persistent wake of grief that lasted for generations."}, {"id": "U3-9", "unit": 3, "num": 9, "stem": "The old way of life did not die in a dramatic climax; it slipped away in an opaque, unmarked death, leaving only a faint, persistent ______ of grief that lasted for generations.", "options": ["blizzard", "wake", "cleavage", "sting"], "answerIndex": 1, "translation": "最后一次太阳舞于1887年举行。由于野牛已遭灭绝，他们只好在圣柱上挂了一张破旧的牛皮作为替代。仪式尚未结束，政府士兵便骑马赶来驱散了聚会。圣柱被遗弃在烈日下任其腐烂。旧日的生活方式并非在戏剧性的高潮中消亡，而是悄然逝于一场晦暗不明、无人铭记的死亡，只留下一道绵延数代、挥之不去的悲伤余波。", "explanation": "`wake` 余波/尾迹，指事件过后的绵长余韵", "translationHtml": "最后一次太阳舞于1887年举行。由于野牛已遭灭绝，他们只好在圣柱上挂了一张破旧的牛皮作为替代。仪式尚未结束，政府士兵便骑马赶来驱散了聚会。圣柱被遗弃在烈日下任其腐烂。旧日的生活方式并非在戏剧性的高潮中消亡，而是悄然逝于一场晦暗不明、无人铭记的死亡，只留下一道绵延数代、挥之不去的悲伤余波。", "explanationHtml": "<code>wake</code> 余波/尾迹，指事件过后的绵长余韵", "stemHtml": "The old way of life did not die in a dramatic climax; it slipped away in an opaque, unmarked death, leaving only a faint, persistent <span class=\"blank\">______</span> of grief that lasted for generations."}, {"id": "U3-10", "unit": 3, "num": 10, "stem": "The author's grandmother, a woman of gentle but unyielding ______, was one of the last keepers of this living tradition.", "options": ["sacrifice", "disposition", "wake", "cleavage"], "answerIndex": 1, "translation": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanation": "`disposition` 性情/禀性", "translationHtml": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanationHtml": "<code>disposition</code> 性情/禀性", "stemHtml": "The author&#x27;s grandmother, a woman of gentle but unyielding <span class=\"blank\">______</span>, was one of the last keepers of this living tradition."}, {"id": "U3-11", "unit": 3, "num": 11, "stem": "She witnessed wars and famine, and watched her people slowly ______ from their ancestral way of life.", "options": ["dispersed", "engendered", "weaned", "impaled"], "answerIndex": 2, "translation": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanation": "`weaned` 过去分词，`watch sb. weaned from...` 表示“看着族人（被动地）逐渐断绝/脱离旧俗”", "translationHtml": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanationHtml": "<code>weaned</code> 过去分词，<code>watch sb. weaned from...</code> 表示“看着族人（被动地）逐渐断绝/脱离旧俗”", "stemHtml": "She witnessed wars and famine, and watched her people slowly <span class=\"blank\">______</span> from their ancestral way of life."}, {"id": "U3-12", "unit": 3, "num": 12, "stem": "As she advanced in years and grew physically ______, her mind remained clear.", "options": ["perpetual", "infirm", "opaque", "protracted"], "answerIndex": 1, "translation": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanation": "`infirm` 年老体弱的，与 `physically` 搭配", "translationHtml": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanationHtml": "<code>infirm</code> 年老体弱的，与 <code>physically</code> 搭配", "stemHtml": "As she advanced in years and grew physically <span class=\"blank\">______</span>, her mind remained clear."}, {"id": "U3-13", "unit": 3, "num": 13, "stem": "She would ______ over stories of the old days for hours, passing down what she remembered to the young.", "options": ["disperse", "brood", "writhe", "wean"], "answerIndex": 1, "translation": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanation": "`brood` 沉思，固定搭配 `brood over`", "translationHtml": "作者的祖母性情温和却坚韧不屈，是这一活态传统的最后守护者之一。她目睹了战争与饥荒，看着族人被迫逐渐脱离祖辈流传的生活方式。随着年事渐高，她的身体日渐衰弱，但头脑依然清醒。她常常花上数小时追忆往昔的故事，把自己的记忆代代相传给年轻一辈。", "explanationHtml": "<code>brood</code> 沉思，固定搭配 <code>brood over</code>", "stemHtml": "She would <span class=\"blank\">______</span> over stories of the old days for hours, passing down what she remembered to the young."}, {"id": "U3-14", "unit": 3, "num": 14, "stem": "As dusk fell, a profound silence began to ______ the whole plain.", "options": ["disperse", "brood", "writhe", "pervade"], "answerIndex": 3, "translation": "祖母去世后，作者重返雨山，追寻她的足迹。夜幕降临时，一种深沉的寂静开始弥漫整个平原。他独自静坐了一整夜，在静谧中感受到自己的身份已深深扎根于这片土地，就像那些古老的三角叶杨一样根深蒂固。", "explanation": "`pervade` 弥漫/遍及，接在 `began to` 后用原形", "translationHtml": "祖母去世后，作者重返雨山，追寻她的足迹。夜幕降临时，一种深沉的寂静开始弥漫整个平原。他独自静坐了一整夜，在静谧中感受到自己的身份已深深扎根于这片土地，就像那些古老的三角叶杨一样根深蒂固。", "explanationHtml": "<code>pervade</code> 弥漫/遍及，接在 <code>began to</code> 后用原形", "stemHtml": "As dusk fell, a profound silence began to <span class=\"blank\">______</span> the whole plain."}, {"id": "U3-15", "unit": 3, "num": 15, "stem": "He sat alone through the night, and in the stillness he felt his identity ______ to the land, rooted as deeply as the ancient cottonwoods.", "options": ["dispersed", "engendered", "weaned", "impaled"], "answerIndex": 3, "translation": "祖母去世后，作者重返雨山，追寻她的足迹。夜幕降临时，一种深沉的寂静开始弥漫整个平原。他独自静坐了一整夜，在静谧中感受到自己的身份已深深扎根于这片土地，就像那些古老的三角叶杨一样根深蒂固。", "explanation": "`impaled` 原义“刺穿/钉牢”，此处作过去分词与后文 `rooted` 并列，形容“身份深深钉入/扎根于这片土地”", "translationHtml": "祖母去世后，作者重返雨山，追寻她的足迹。夜幕降临时，一种深沉的寂静开始弥漫整个平原。他独自静坐了一整夜，在静谧中感受到自己的身份已深深扎根于这片土地，就像那些古老的三角叶杨一样根深蒂固。", "explanationHtml": "<code>impaled</code> 原义“刺穿/钉牢”，此处作过去分词与后文 <code>rooted</code> 并列，形容“身份深深钉入/扎根于这片土地”", "stemHtml": "He sat alone through the night, and in the stillness he felt his identity <span class=\"blank\">______</span> to the land, rooted as deeply as the ancient cottonwoods."}, {"id": "U4-1", "unit": 4, "num": 1, "stem": "For generations of American students, the ______ of history textbooks was taken for granted; no one expected they would be rewritten so drastically.", "options": ["embodiment", "permanence", "upheaval", "orthodoxy"], "answerIndex": 1, "translation": "几代美国学生一直将历史教科书的永恒不变性视为理所当然；没人料到它们会被改写得如此彻底。", "explanation": "定冠词 `the` 后接名词，`permanence`（永恒不变）与后半句 `rewritten so drastically`（被剧烈改写）形成反差。", "translationHtml": "几代美国学生一直将历史教科书的永恒不变性视为理所当然；没人料到它们会被改写得如此彻底。", "explanationHtml": "定冠词 <code>the</code> 后接名词，<code>permanence</code>（永恒不变）与后半句 <code>rewritten so drastically</code>（被剧烈改写）形成反差。", "stemHtml": "For generations of American students, the <span class=\"blank\">______</span> of history textbooks was taken for granted; no one expected they would be rewritten so drastically."}, {"id": "U4-2", "unit": 4, "num": 2, "stem": "Old-fashioned history books carried the ______ of authority: heavy volumes, formal language, and a serious tone.", "options": ["paragons", "orthodoxies", "upheavals", "trappings"], "answerIndex": 3, "translation": "老式历史课本带有权威的外在标志：厚重的书卷、正式的语言以及严肃的口吻。", "explanation": "`trappings`（常用复数）指象征某种身份或地位的“外在标志、排场”，冒号后的内容正是对其具体列举。", "translationHtml": "老式历史课本带有权威的外在标志：厚重的书卷、正式的语言以及严肃的口吻。", "explanationHtml": "<code>trappings</code>（常用复数）指象征某种身份或地位的“外在标志、排场”，冒号后的内容正是对其具体列举。", "stemHtml": "Old-fashioned history books carried the <span class=\"blank\">______</span> of authority: heavy volumes, formal language, and a serious tone."}, {"id": "U4-3", "unit": 4, "num": 3, "stem": "In the 1950s, the official version of American history was widely seen as ______ and unchallengeable, presenting a single unified version of the past.", "options": ["pedagogical", "transient", "abject", "imperturbable"], "answerIndex": 3, "translation": "20世纪50年代，官方版本的美国历史被普遍视为沉稳不可动摇且不容置疑的，呈现出单一统一的过往叙事。", "explanation": "`imperturbable` 意为“泰然自若、沉着不可动摇的”，与 `unchallengeable` 并列修饰官方历史。", "translationHtml": "20世纪50年代，官方版本的美国历史被普遍视为沉稳不可动摇且不容置疑的，呈现出单一统一的过往叙事。", "explanationHtml": "<code>imperturbable</code> 意为“泰然自若、沉着不可动摇的”，与 <code>unchallengeable</code> 并列修饰官方历史。", "stemHtml": "In the 1950s, the official version of American history was widely seen as <span class=\"blank\">______</span> and unchallengeable, presenting a single unified version of the past."}, {"id": "U4-4", "unit": 4, "num": 4, "stem": "Young students were expected to show ______ respect for the authority of history textbooks, memorizing every chapter without question.", "options": ["transient", "seamless", "abject", "implacable"], "answerIndex": 2, "translation": "年轻学生被要求对历史教科书的权威表现出五体投地的敬畏，毫无疑问地背诵每一章内容。", "explanation": "`abject` 意为“卑微屈从的、五体投地的”，对应课文第1段 *abject homage*。", "translationHtml": "年轻学生被要求对历史教科书的权威表现出五体投地的敬畏，毫无疑问地背诵每一章内容。", "explanationHtml": "<code>abject</code> 意为“卑微屈从的、五体投地的”，对应课文第1段 *abject homage*。", "stemHtml": "Young students were expected to show <span class=\"blank\">______</span> respect for the authority of history textbooks, memorizing every chapter without question."}, {"id": "U4-5", "unit": 4, "num": 5, "stem": "Critics in the 1960s blamed old civics textbooks for blind optimism, cultural ______, and an overemphasis on material success.", "options": ["permanence", "chauvinism", "upheaval", "orthodoxy"], "answerIndex": 1, "translation": "20世纪60年代的批评者指责老式公民教科书充斥着盲目乐观、文化沙文主义以及对物质成功的过度强调。", "explanation": "`chauvinism` 指盲目排外的“沙文主义、狂热爱国主义”，与 `blind optimism` 并列作 `for` 的宾语。", "translationHtml": "20世纪60年代的批评者指责老式公民教科书充斥着盲目乐观、文化沙文主义以及对物质成功的过度强调。", "explanationHtml": "<code>chauvinism</code> 指盲目排外的“沙文主义、狂热爱国主义”，与 <code>blind optimism</code> 并列作 <code>for</code> 的宾语。", "stemHtml": "Critics in the 1960s blamed old civics textbooks for blind optimism, cultural <span class=\"blank\">______</span>, and an overemphasis on material success."}, {"id": "U4-6", "unit": 4, "num": 6, "stem": "For decades, the ______ of textbook history went largely unchallenged, as if there was only one correct way to tell the story of America.", "options": ["chauvinism", "permanence", "orthodoxy", "embodiment"], "answerIndex": 2, "translation": "几十年来，教科书历史的那套正统说法基本未受挑战，仿佛讲述美国故事只有唯一正确的方式。", "explanation": "`orthodoxy` 意为“正统观念、传统定论”，呼应后文 `only one correct way`。", "translationHtml": "几十年来，教科书历史的那套正统说法基本未受挑战，仿佛讲述美国故事只有唯一正确的方式。", "explanationHtml": "<code>orthodoxy</code> 意为“正统观念、传统定论”，呼应后文 <code>only one correct way</code>。", "stemHtml": "For decades, the <span class=\"blank\">______</span> of textbook history went largely unchallenged, as if there was only one correct way to tell the story of America."}, {"id": "U4-7", "unit": 4, "num": 7, "stem": "The 1950s textbooks presented a(n) ______ narrative of national progress, as if the nation's history had no flaws or contradictions.", "options": ["transient", "pedagogical", "abject", "seamless"], "answerIndex": 3, "translation": "50年代的教科书呈现了一套天衣无缝的国家进步叙事，仿佛这个国家的历史没有任何瑕疵或矛盾。", "explanation": "`seamless` 字面“无缝的”，引申为“天衣无缝、无懈可击的”，直接呼应后半句 `no flaws or contradictions`。", "translationHtml": "50年代的教科书呈现了一套天衣无缝的国家进步叙事，仿佛这个国家的历史没有任何瑕疵或矛盾。", "explanationHtml": "<code>seamless</code> 字面“无缝的”，引申为“天衣无缝、无懈可击的”，直接呼应后半句 <code>no flaws or contradictions</code>。", "stemHtml": "The 1950s textbooks presented a(n) <span class=\"blank\">______</span> narrative of national progress, as if the nation&#x27;s history had no flaws or contradictions."}, {"id": "U4-8", "unit": 4, "num": 8, "stem": "Ideologically, the old official narrative was ______ and unyielding, refusing to acknowledge alternative interpretations of the past.", "options": ["transient", "pedagogical", "implacable", "abject"], "answerIndex": 2, "translation": "从意识形态上看，旧的官方叙事强硬且绝不妥协，拒绝承认对过去的其他解释。", "explanation": "`implacable` 意为“强硬不屈、不可调和的”，与句首 `Ideologically` 及并列词 `unyielding` 精准对应。", "translationHtml": "从意识形态上看，旧的官方叙事强硬且绝不妥协，拒绝承认对过去的其他解释。", "explanationHtml": "<code>implacable</code> 意为“强硬不屈、不可调和的”，与句首 <code>Ideologically</code> 及并列词 <code>unyielding</code> 精准对应。", "stemHtml": "Ideologically, the old official narrative was <span class=\"blank\">______</span> and unyielding, refusing to acknowledge alternative interpretations of the past."}, {"id": "U4-9", "unit": 4, "num": 9, "stem": "For mid-20th century Americans, the United States was the very ______ of freedom, democracy, and technological progress.", "options": ["spectrum", "embodiment", "patchwork", "upheaval"], "answerIndex": 1, "translation": "对20世纪中叶的美国人来说，美国正是自由、民主与技术进步的化身。", "explanation": "`the very embodiment of...` 表示“……的真正化身/典型体现”。", "translationHtml": "对20世纪中叶的美国人来说，美国正是自由、民主与技术进步的化身。", "explanationHtml": "<code>the very embodiment of...</code> 表示“……的真正化身/典型体现”。", "stemHtml": "For mid-20th century Americans, the United States was the very <span class=\"blank\">______</span> of freedom, democracy, and technological progress."}, {"id": "U4-10", "unit": 4, "num": 10, "stem": "Contemporary American society is now widely described as a ______ of diverse identities, rather than a single uniform \"melting pot\".", "options": ["patchwork", "permanence", "upheaval", "orthodoxy"], "answerIndex": 0, "translation": "当代美国社会如今被广泛描述为多元身份交织的拼布画，而非单一整齐的“大熔炉”。", "explanation": "`patchwork`（拼布）与后面的 `single uniform \"melting pot\"` 形成课文标志性对比。", "translationHtml": "当代美国社会如今被广泛描述为多元身份交织的拼布画，而非单一整齐的“大熔炉”。", "explanationHtml": "<code>patchwork</code>（拼布）与后面的 <code>single uniform &quot;melting pot&quot;</code> 形成课文标志性对比。", "stemHtml": "Contemporary American society is now widely described as a <span class=\"blank\">______</span> of diverse identities, rather than a single uniform &quot;melting pot&quot;."}, {"id": "U4-11", "unit": 4, "num": 11, "stem": "The civil rights movement of the 1960s brought profound social ______, which in turn drove the comprehensive rewriting of school history books.", "options": ["upheaval", "permanence", "chauvinism", "orthodoxy"], "answerIndex": 0, "translation": "20世纪60年代的民权运动带来了深刻的社会剧变，进而推动了学校历史课本的全面重写。", "explanation": "`social upheaval` 为高频搭配，指巨大的“社会动荡/变革”。", "translationHtml": "20世纪60年代的民权运动带来了深刻的社会剧变，进而推动了学校历史课本的全面重写。", "explanationHtml": "<code>social upheaval</code> 为高频搭配，指巨大的“社会动荡/变革”。", "stemHtml": "The civil rights movement of the 1960s brought profound social <span class=\"blank\">______</span>, which in turn drove the comprehensive rewriting of school history books."}, {"id": "U4-12", "unit": 4, "num": 12, "stem": "The shift from rote memorization to inquiry-based learning is a major ______ innovation in modern history education.", "options": ["abject", "implacable", "pedagogical", "transient"], "answerIndex": 2, "translation": "从死记硬背向探究式学习的转变，是现代历史教育中的一项重大教学法创新。", "explanation": "`pedagogical` 为形容词“教学法的、教育学的”，修饰 `innovation`。", "translationHtml": "从死记硬背向探究式学习的转变，是现代历史教育中的一项重大教学法创新。", "explanationHtml": "<code>pedagogical</code> 为形容词“教学法的、教育学的”，修饰 <code>innovation</code>。", "stemHtml": "The shift from rote memorization to inquiry-based learning is a major <span class=\"blank\">______</span> innovation in modern history education."}, {"id": "U4-13", "unit": 4, "num": 13, "stem": "Rather than two sharply divided categories, new history textbooks exist along a political and educational ______, from traditional to progressive.", "options": ["chauvinism", "spectrum", "permanence", "upheaval"], "answerIndex": 1, "translation": "新版历史教科书并非截然对立的两类，而是沿着从传统到进步的政治与教育光谱呈渐变分布。", "explanation": "`spectrum` 原指“光谱”，引申为事物在两个极端之间连续分布的“范围、系列”。", "translationHtml": "新版历史教科书并非截然对立的两类，而是沿着从传统到进步的政治与教育光谱呈渐变分布。", "explanationHtml": "<code>spectrum</code> 原指“光谱”，引申为事物在两个极端之间连续分布的“范围、系列”。", "stemHtml": "Rather than two sharply divided categories, new history textbooks exist along a political and educational <span class=\"blank\">______</span>, from traditional to progressive."}, {"id": "U4-14", "unit": 4, "num": 14, "stem": "Instead of being fixed and permanent, textbook history has become increasingly ______, revised every few years to match shifting social perspectives.", "options": ["implacable", "transient", "seamless", "imperturbable"], "answerIndex": 1, "translation": "教科书历史不再固定永恒，而是变得越来越短暂流变，每隔几年就会修订一次以契合不断变化的社会视角。", "explanation": "`transient`（短暂的、流变的）与前半句 `fixed and permanent` 形成直接反义对照。", "translationHtml": "教科书历史不再固定永恒，而是变得越来越短暂流变，每隔几年就会修订一次以契合不断变化的社会视角。", "explanationHtml": "<code>transient</code>（短暂的、流变的）与前半句 <code>fixed and permanent</code> 形成直接反义对照。", "stemHtml": "Instead of being fixed and permanent, textbook history has become increasingly <span class=\"blank\">______</span>, revised every few years to match shifting social perspectives."}, {"id": "U4-15", "unit": 4, "num": 15, "stem": "Today's history textbooks are often ______ of sophisticated graphic design, with illustrations and layout comparable to high-end magazines.", "options": ["trappings", "orthodoxies", "upheavals", "paragons"], "answerIndex": 3, "translation": "如今的历史教科书往往是精致平面设计的典范，其插图和版式堪比高端杂志。", "explanation": "`paragon` 意为“模范、典范”；主语 `textbooks` 为复数且系动词为 `are`，**须加 `-s` 变为 `paragons`**。", "translationHtml": "如今的历史教科书往往是精致平面设计的典范，其插图和版式堪比高端杂志。", "explanationHtml": "<code>paragon</code> 意为“模范、典范”；主语 <code>textbooks</code> 为复数且系动词为 <code>are</code>，<strong>须加 <code>-s</code> 变为 <code>paragons</code></strong>。", "stemHtml": "Today&#x27;s history textbooks are often <span class=\"blank\">______</span> of sophisticated graphic design, with illustrations and layout comparable to high-end magazines."}, {"id": "U5-1", "unit": 5, "num": 1, "stem": "With the threat of global warming, even droughts and heat waves may become ______ acts of human activity, rather than purely natural disasters.", "options": ["unwilling", "unwitting", "unyielding", "unwavering"], "answerIndex": 1, "translation": "随着全球变暖的威胁加剧，甚至连干旱和热浪也可能成为人类活动无意间造成的灾祸，而不再是纯粹的自然灾害。", "explanation": "选 **B (`unwitting` 无意的、不知不觉的)**，与后文 `rather than purely natural disasters` 形成对比。干扰项：A. `unwilling` 不情愿的；C. `unyielding` 不屈的；D. `unwavering` 坚定不移的。", "translationHtml": "随着全球变暖的威胁加剧，甚至连干旱和热浪也可能成为人类活动无意间造成的灾祸，而不再是纯粹的自然灾害。", "explanationHtml": "选 <strong>B (<code>unwitting</code> 无意的、不知不觉的)</strong>，与后文 <code>rather than purely natural disasters</code> 形成对比。干扰项：A. <code>unwilling</code> 不情愿的；C. <code>unyielding</code> 不屈的；D. <code>unwavering</code> 坚定不移的。", "stemHtml": "With the threat of global warming, even droughts and heat waves may become <span class=\"blank\">______</span> acts of human activity, rather than purely natural disasters."}, {"id": "U5-2", "unit": 5, "num": 2, "stem": "To the general public, the ozone hole was once regarded as an ______ polar phenomenon, but its far-reaching impact has now been felt worldwide.", "options": ["absurd", "abundant", "obscure", "abrupt"], "answerIndex": 2, "translation": "对普通大众而言，臭氧层空洞曾被视作一种鲜为人知的极地现象，但如今它深远的影响已波及全球。", "explanation": "选 **C (`obscure` 鲜为人知的、晦涩的)**，对应课文第4段原词 `esoteric`。干扰项：A. `absurd` 荒谬的；B. `abundant` 丰富的；D. `abrupt` 突然的。", "translationHtml": "对普通大众而言，臭氧层空洞曾被视作一种鲜为人知的极地现象，但如今它深远的影响已波及全球。", "explanationHtml": "选 <strong>C (<code>obscure</code> 鲜为人知的、晦涩的)</strong>，对应课文第4段原词 <code>esoteric</code>。干扰项：A. <code>absurd</code> 荒谬的；B. <code>abundant</code> 丰富的；D. <code>abrupt</code> 突然的。", "stemHtml": "To the general public, the ozone hole was once regarded as an <span class=\"blank\">______</span> polar phenomenon, but its far-reaching impact has now been felt worldwide."}, {"id": "U5-3", "unit": 5, "num": 3, "stem": "In densely populated metropolises around the world, ______ smog hangs over the sky, posing chronic threats to public respiratory health.", "options": ["nauseous", "notorious", "nocturnal", "noxious"], "answerIndex": 3, "translation": "在世界各地人口稠密的大都市上空，有毒的烟雾笼罩着天际，对公众的呼吸系统健康构成长期威胁。", "explanation": "选 **D (`noxious` 有毒有害的)**，修饰 `smog` 并呼应健康威胁。干扰项：A. `nauseous` 令人作呕的；B. `notorious` 臭名昭著的；C. `nocturnal` 夜间的。", "translationHtml": "在世界各地人口稠密的大都市上空，有毒的烟雾笼罩着天际，对公众的呼吸系统健康构成长期威胁。", "explanationHtml": "选 <strong>D (<code>noxious</code> 有毒有害的)</strong>，修饰 <code>smog</code> 并呼应健康威胁。干扰项：A. <code>nauseous</code> 令人作呕的；B. <code>notorious</code> 臭名昭著的；C. <code>nocturnal</code> 夜间的。", "stemHtml": "In densely populated metropolises around the world, <span class=\"blank\">______</span> smog hangs over the sky, posing chronic threats to public respiratory health."}, {"id": "U5-4", "unit": 5, "num": 4, "stem": "A large number of synthetic pesticides detected in global mother's milk samples have been proven to be ______.", "options": ["cost-effective", "energy-saving", "cancer-causing", "pollution-free"], "answerIndex": 2, "translation": "在全球母乳样本中检测出的大量合成农药已被证实具有致癌性。", "explanation": "选 **C (`cancer-causing` 致癌的)**，直接同义替换课文第4段原词 `carcinogenic`。干扰项：A. `cost-effective` 划算的；B. `energy-saving` 节能的；D. `pollution-free` 无污染的。", "translationHtml": "在全球母乳样本中检测出的大量合成农药已被证实具有致癌性。", "explanationHtml": "选 <strong>C (<code>cancer-causing</code> 致癌的)</strong>，直接同义替换课文第4段原词 <code>carcinogenic</code>。干扰项：A. <code>cost-effective</code> 划算的；B. <code>energy-saving</code> 节能的；D. <code>pollution-free</code> 无污染的。", "stemHtml": "A large number of synthetic pesticides detected in global mother&#x27;s milk samples have been proven to be <span class=\"blank\">______</span>."}, {"id": "U5-5", "unit": 5, "num": 5, "stem": "For decades, human beings have been ______ the planet's natural climate system, unaware of the potentially disastrous consequences.", "options": ["harmonizing with", "tampering with", "competing with", "coping with"], "answerIndex": 1, "translation": "几十年来，人类一直在擅自摆弄地球的自然气候系统，却浑然不知这可能带来灾难性的后果。", "explanation": "选 **B (`tampering with` 擅自摆弄、胡乱干预)**，对应课文第3段 *tampering with this powerful force*。干扰项：A. `harmonizing with` 与……协调；C. `competing with` 与……竞争；D. `coping with` 应付。", "translationHtml": "几十年来，人类一直在擅自摆弄地球的自然气候系统，却浑然不知这可能带来灾难性的后果。", "explanationHtml": "选 <strong>B (<code>tampering with</code> 擅自摆弄、胡乱干预)</strong>，对应课文第3段 *tampering with this powerful force*。干扰项：A. <code>harmonizing with</code> 与……协调；C. <code>competing with</code> 与……竞争；D. <code>coping with</code> 应付。", "stemHtml": "For decades, human beings have been <span class=\"blank\">______</span> the planet&#x27;s natural climate system, unaware of the potentially disastrous consequences."}, {"id": "U5-6", "unit": 5, "num": 6, "stem": "We have grown accustomed to the now ______ image of the blue Earth seen from space, which appears repeatedly in posters and commercial advertisements.", "options": ["magnificent", "mundane", "marginal", "massive"], "answerIndex": 1, "translation": "我们已经习惯了如今从太空俯瞰蓝色地球这幅司空见惯的图像，它频频出现在海报和商业广告中。", "explanation": "选 **B (`mundane` 司空见惯的、平凡世俗的)**，呼应 `grown accustomed to` 和 `appears repeatedly`。干扰项：A. `magnificent` 壮丽的；C. `marginal` 边缘的；D. `massive` 巨大的。", "translationHtml": "我们已经习惯了如今从太空俯瞰蓝色地球这幅司空见惯的图像，它频频出现在海报和商业广告中。", "explanationHtml": "选 <strong>B (<code>mundane</code> 司空见惯的、平凡世俗的)</strong>，呼应 <code>grown accustomed to</code> 和 <code>appears repeatedly</code>。干扰项：A. <code>magnificent</code> 壮丽的；C. <code>marginal</code> 边缘的；D. <code>massive</code> 巨大的。", "stemHtml": "We have grown accustomed to the now <span class=\"blank\">______</span> image of the blue Earth seen from space, which appears repeatedly in posters and commercial advertisements."}, {"id": "U5-7", "unit": 5, "num": 7, "stem": "The relentless human assault on the ecosphere has ______ a series of ecological counterattacks, from extreme weather events to accelerated species extinction.", "options": ["investigated", "tolerated", "terminated", "triggered"], "answerIndex": 3, "translation": "人类对生态圈接连不断的进攻，引发了一系列从极端天气到物种加速灭绝的生态反击。", "explanation": "选 **D (`triggered` 引发、触发)**，同义替换课文第5段原词 `instigated`。干扰项：A. `investigated` 调查；B. `tolerated` 容忍；C. `terminated` 终止。", "translationHtml": "人类对生态圈接连不断的进攻，引发了一系列从极端天气到物种加速灭绝的生态反击。", "explanationHtml": "选 <strong>D (<code>triggered</code> 引发、触发)</strong>，同义替换课文第5段原词 <code>instigated</code>。干扰项：A. <code>investigated</code> 调查；B. <code>tolerated</code> 容忍；C. <code>terminated</code> 终止。", "stemHtml": "The relentless human assault on the ecosphere has <span class=\"blank\">______</span> a series of ecological counterattacks, from extreme weather events to accelerated species extinction."}, {"id": "U5-8", "unit": 5, "num": 8, "stem": "A stable and harmonious ecosystem requires that all its components are ______ with each other and with the whole system.", "options": ["comparable", "competitive", "compatible", "complementary"], "answerIndex": 2, "translation": "一个稳定和谐的生态系统要求其所有组成部分彼此相容，并与整个系统协调一致。", "explanation": "选 **C (`compatible` 相容的、协调的)**，固定搭配 `compatible with`。干扰项：A. `comparable` 可比的；B. `competitive` 有竞争力的；D. `complementary` 互补的。", "translationHtml": "一个稳定和谐的生态系统要求其所有组成部分彼此相容，并与整个系统协调一致。", "explanationHtml": "选 <strong>C (<code>compatible</code> 相容的、协调的)</strong>，固定搭配 <code>compatible with</code>。干扰项：A. <code>comparable</code> 可比的；B. <code>competitive</code> 有竞争力的；D. <code>complementary</code> 互补的。", "stemHtml": "A stable and harmonious ecosystem requires that all its components are <span class=\"blank\">______</span> with each other and with the whole system."}, {"id": "U5-9", "unit": 5, "num": 9, "stem": "Synthetic organic chemistry began ______ enough with the production of urea, a common natural substance, but soon generated compounds never found in nature.", "options": ["impatiently", "intelligently", "innocently", "initially"], "answerIndex": 2, "translation": "合成有机化学起步时看似相当无害，只是在实验室制造尿素这种常见的天然物质，但很快便造出了自然界从未有过的化合物。", "explanation": "选 **C (`innocently` 无害地、单纯无邪地)**，同义替换课文第13段 `began innocuously enough`。干扰项：A. `impatiently` 不耐烦地；B. `intelligently` 聪明地；D. `initially` 最初地。", "translationHtml": "合成有机化学起步时看似相当无害，只是在实验室制造尿素这种常见的天然物质，但很快便造出了自然界从未有过的化合物。", "explanationHtml": "选 <strong>C (<code>innocently</code> 无害地、单纯无邪地)</strong>，同义替换课文第13段 <code>began innocuously enough</code>。干扰项：A. <code>impatiently</code> 不耐烦地；B. <code>intelligently</code> 聪明地；D. <code>initially</code> 最初地。", "stemHtml": "Synthetic organic chemistry began <span class=\"blank\">______</span> enough with the production of urea, a common natural substance, but soon generated compounds never found in nature."}, {"id": "U5-10", "unit": 5, "num": 10, "stem": "Unlike natural polymers such as cellulose, nylon and most plastic products are not ______, and will persist in the natural environment for decades.", "options": ["biodegradable", "perishable", "soluble", "disposable"], "answerIndex": 0, "translation": "与纤维素等天然高分子不同，尼龙和大多数塑料制品无法被生物降解，会在自然环境中残留数十年。", "explanation": "选 **A (`biodegradable` 可生物降解的)**，呼应后半句在自然界长期残留。干扰项：B. `perishable` 易腐坏的；C. `soluble` 可溶解的；D. `disposable` 一次性的。", "translationHtml": "与纤维素等天然高分子不同，尼龙和大多数塑料制品无法被生物降解，会在自然环境中残留数十年。", "explanationHtml": "选 <strong>A (<code>biodegradable</code> 可生物降解的)</strong>，呼应后半句在自然界长期残留。干扰项：B. <code>perishable</code> 易腐坏的；C. <code>soluble</code> 可溶解的；D. <code>disposable</code> 一次性的。", "stemHtml": "Unlike natural polymers such as cellulose, nylon and most plastic products are not <span class=\"blank\">______</span>, and will persist in the natural environment for decades."}, {"id": "U5-11", "unit": 5, "num": 11, "stem": "Many subtle changes in global ecological conditions caused by human activity may not ______ on camera, but their long-term impact is no less profound.", "options": ["record", "register", "capture", "reflect"], "answerIndex": 1, "translation": "人类活动引起的全球生态环境的许多细微变化或许在相机上显现不出来，但其长期影响却同样深远。", "explanation": "选 **B (`register` 不及物：在仪器/底片/视觉上显现出来)**，对应课文第4段 *register on the camera*。干扰项：A. `record` 记录（常及物）；C. `capture` 捕捉；D. `reflect` 反映。", "translationHtml": "人类活动引起的全球生态环境的许多细微变化或许在相机上显现不出来，但其长期影响却同样深远。", "explanationHtml": "选 <strong>B (<code>register</code> 不及物：在仪器/底片/视觉上显现出来)</strong>，对应课文第4段 *register on the camera*。干扰项：A. <code>record</code> 记录（常及物）；C. <code>capture</code> 捕捉；D. <code>reflect</code> 反映。", "stemHtml": "Many subtle changes in global ecological conditions caused by human activity may not <span class=\"blank\">______</span> on camera, but their long-term impact is no less profound."}, {"id": "U5-12", "unit": 5, "num": 12, "stem": "During severe air pollution episodes, thick toxic haze ______ entire cities, severely reducing air quality and atmospheric visibility.", "options": ["blasts", "blurs", "blocks", "blankets"], "answerIndex": 3, "translation": "在严重空气污染期间，浓重的有毒雾霾笼罩着整座城市，大幅降低了空气质量和大气能见度。", "explanation": "选 **D (`blankets` 动词：像毯子一样厚厚覆盖/笼罩)**，对应课文 *blanket over major cities*。干扰项：A. `blasts` 轰击；B. `blurs` 使模糊；C. `blocks` 阻挡。", "translationHtml": "在严重空气污染期间，浓重的有毒雾霾笼罩着整座城市，大幅降低了空气质量和大气能见度。", "explanationHtml": "选 <strong>D (<code>blankets</code> 动词：像毯子一样厚厚覆盖/笼罩)</strong>，对应课文 *blanket over major cities*。干扰项：A. <code>blasts</code> 轰击；B. <code>blurs</code> 使模糊；C. <code>blocks</code> 阻挡。", "stemHtml": "During severe air pollution episodes, thick toxic haze <span class=\"blank\">______</span> entire cities, severely reducing air quality and atmospheric visibility."}, {"id": "U5-13", "unit": 5, "num": 13, "stem": "The market-based scheme of trading pollution rights provides little ______ for factories to cut emissions, as it legitimizes pollution instead of eliminating it.", "options": ["inducement", "impediment", "implement", "complement"], "answerIndex": 0, "translation": "这种基于市场的排污权交易方案几乎不能激励工厂减排，因为它将排污合法化，而非消除污染。", "explanation": "选 **A (`inducement` 诱因、激励)**，搭配 `inducement for sb. to do`。干扰项：B. `impediment` 阻碍；C. `implement` 工具；D. `complement` 补充物。", "translationHtml": "这种基于市场的排污权交易方案几乎不能激励工厂减排，因为它将排污合法化，而非消除污染。", "explanationHtml": "选 <strong>A (<code>inducement</code> 诱因、激励)</strong>，搭配 <code>inducement for sb. to do</code>。干扰项：B. <code>impediment</code> 阻碍；C. <code>implement</code> 工具；D. <code>complement</code> 补充物。", "stemHtml": "The market-based scheme of trading pollution rights provides little <span class=\"blank\">______</span> for factories to cut emissions, as it legitimizes pollution instead of eliminating it."}, {"id": "U5-14", "unit": 5, "num": 14, "stem": "The natural ecosphere is an ______ interwoven network, in which every living organism is linked to many others in complex ways.", "options": ["elastic", "elementary", "eternal", "elaborate"], "answerIndex": 3, "translation": "天然生态圈是一个错综复杂、相互交织的网络，其中的每一个生物体都以复杂的方式与许多其他生物相连。", "explanation": "选 **D (`elaborate` 错综复杂的、精密详尽的)**，呼应后文 `in complex ways`。干扰项：A. `elastic` 有弹性的；B. `elementary` 初级的；C. `eternal` 永恒的。", "translationHtml": "天然生态圈是一个错综复杂、相互交织的网络，其中的每一个生物体都以复杂的方式与许多其他生物相连。", "explanationHtml": "选 <strong>D (<code>elaborate</code> 错综复杂的、精密详尽的)</strong>，呼应后文 <code>in complex ways</code>。干扰项：A. <code>elastic</code> 有弹性的；B. <code>elementary</code> 初级的；C. <code>eternal</code> 永恒的。", "stemHtml": "The natural ecosphere is an <span class=\"blank\">______</span> interwoven network, in which every living organism is linked to many others in complex ways."}, {"id": "U5-15", "unit": 5, "num": 15, "stem": "Even if the worst global warming catastrophe never ______, human activity has already caused irreversible damage to the planetary ecosystem.", "options": ["materializes", "maximizes", "mobilizes", "modifies"], "answerIndex": 0, "translation": "即使最糟糕的全球变暖灾难永远不会成为现实，人类活动也已经对地球生态系统造成了不可逆转的破坏。", "explanation": "选 **A (`materializes` 成为现实、实现、发生)**，对应课文第4段 *never materializes*。干扰项：B. `maximizes` 最大化；C. `mobilizes` 动员；D. `modifies` 修改。", "translationHtml": "即使最糟糕的全球变暖灾难永远不会成为现实，人类活动也已经对地球生态系统造成了不可逆转的破坏。", "explanationHtml": "选 <strong>A (<code>materializes</code> 成为现实、实现、发生)</strong>，对应课文第4段 *never materializes*。干扰项：B. <code>maximizes</code> 最大化；C. <code>mobilizes</code> 动员；D. <code>modifies</code> 修改。", "stemHtml": "Even if the worst global warming catastrophe never <span class=\"blank\">______</span>, human activity has already caused irreversible damage to the planetary ecosystem."}, {"id": "U6-1", "unit": 6, "num": 1, "stem": "Unlike some of their sisters, these brown girls are not ______, nervous, or shrill; they carry themselves with quiet calmness as they move through the streets.", "options": ["feasible", "ferocious", "fretful", "feeble"], "answerIndex": 2, "translation": "和她们的某些姐妹不同，这些棕皮肤姑娘既不烦躁、不紧张，也不尖声嚷嚷；她们走在街上时举止沉静从容。", "explanation": "选 **C (`fretful` 烦躁的、焦躁不安的)**，与 `nervous, or shrill` 构成贬义并列。干扰项：A. `feasible` 可行的；B. `ferocious` 凶猛的；D. `feeble` 虚弱的。", "translationHtml": "和她们的某些姐妹不同，这些棕皮肤姑娘既不烦躁、不紧张，也不尖声嚷嚷；她们走在街上时举止沉静从容。", "explanationHtml": "选 <strong>C (<code>fretful</code> 烦躁的、焦躁不安的)</strong>，与 <code>nervous, or shrill</code> 构成贬义并列。干扰项：A. <code>feasible</code> 可行的；B. <code>ferocious</code> 凶猛的；D. <code>feeble</code> 虚弱的。", "stemHtml": "Unlike some of their sisters, these brown girls are not <span class=\"blank\">______</span>, nervous, or shrill; they carry themselves with quiet calmness as they move through the streets."}, {"id": "U6-2", "unit": 6, "num": 2, "stem": "These girls strictly discipline their speech and behavior: they hold back a laugh that is too loud, soften an ______ that is too round, and restrain a gesture that is too generous, in order to get rid of the so-called \"funkiness\".", "options": ["enunciation", "enumeration", "escalation", "evocation"], "answerIndex": 0, "translation": "这些姑娘严格管束自己的言行：忍住过响的笑声，压低过于圆润的咬字，收敛过于舒展的手势，只为去掉身上那股所谓的“野味儿”。", "explanation": "选 **A (`enunciation` 吐字发音)**，与前后的 `laugh` 和 `gesture` 呼应语言仪态控制。干扰项：B. `enumeration` 列举；C. `escalation` 升级；D. `evocation` 唤起。", "translationHtml": "这些姑娘严格管束自己的言行：忍住过响的笑声，压低过于圆润的咬字，收敛过于舒展的手势，只为去掉身上那股所谓的“野味儿”。", "explanationHtml": "选 <strong>A (<code>enunciation</code> 吐字发音)</strong>，与前后的 <code>laugh</code> 和 <code>gesture</code> 呼应语言仪态控制。干扰项：B. <code>enumeration</code> 列举；C. <code>escalation</code> 升级；D. <code>evocation</code> 唤起。", "stemHtml": "These girls strictly discipline their speech and behavior: they hold back a laugh that is too loud, soften an <span class=\"blank\">______</span> that is too round, and restrain a gesture that is too generous, in order to get rid of the so-called &quot;funkiness&quot;."}, {"id": "U6-3", "unit": 6, "num": 3, "stem": "Geraldine builds her home carefully stick by stick, shaping it into her own ______ world where she enforces absolute order, and even her husband cannot disrupt her rules at will.", "options": ["inviolable", "invaluable", "invariable", "invisible"], "answerIndex": 0, "translation": "杰拉尔丁一砖一瓦苦心经营着她的家，把它塑造成专属于她、神圣不可侵犯的世界；在那里她推行绝对的秩序，连丈夫也不能随意打破她的规矩。", "explanation": "选 **A (`inviolable` 不容侵犯的、不可违背的)**，呼应后文 `enforces absolute order`。干扰项：B. `invaluable` 极宝贵的；C. `invariable` 不变的；D. `invisible` 看不见的。", "translationHtml": "杰拉尔丁一砖一瓦苦心经营着她的家，把它塑造成专属于她、神圣不可侵犯的世界；在那里她推行绝对的秩序，连丈夫也不能随意打破她的规矩。", "explanationHtml": "选 <strong>A (<code>inviolable</code> 不容侵犯的、不可违背的)</strong>，呼应后文 <code>enforces absolute order</code>。干扰项：B. <code>invaluable</code> 极宝贵的；C. <code>invariable</code> 不变的；D. <code>invisible</code> 看不见的。", "stemHtml": "Geraldine builds her home carefully stick by stick, shaping it into her own <span class=\"blank\">______</span> world where she enforces absolute order, and even her husband cannot disrupt her rules at will."}, {"id": "U6-4", "unit": 6, "num": 4, "stem": "Geraldine never showed tender affection to her son Junior, but she always met his physical needs, providing him with comfort and ______.", "options": ["sincerity", "scarcity", "serenity", "sustenance"], "answerIndex": 3, "translation": "杰拉尔丁从未对儿子小路易流露过温柔的疼爱，但她总是满足他身体上的需求，给他提供舒适与温饱。", "explanation": "选 **D (`sustenance` 食物、营养、生计)**，同义替换课文第11段 `comfort and satiety`。干扰项：A. `sincerity` 真诚；B. `scarcity` 匮乏；C. `serenity` 宁静。", "translationHtml": "杰拉尔丁从未对儿子小路易流露过温柔的疼爱，但她总是满足他身体上的需求，给他提供舒适与温饱。", "explanationHtml": "选 <strong>D (<code>sustenance</code> 食物、营养、生计)</strong>，同义替换课文第11段 <code>comfort and satiety</code>。干扰项：A. <code>sincerity</code> 真诚；B. <code>scarcity</code> 匮乏；C. <code>serenity</code> 宁静。", "stemHtml": "Geraldine never showed tender affection to her son Junior, but she always met his physical needs, providing him with comfort and <span class=\"blank\">______</span>."}, {"id": "U6-5", "unit": 6, "num": 5, "stem": "Junior regarded the school playground as his own territory, and other schoolchildren ______ his freedom to sleep late, go home for lunch, and dominate the playground after class.", "options": ["coveted", "concealed", "consented", "contrived"], "answerIndex": 0, "translation": "小路易把学校操场当成自己的地盘，其他学童都很羡慕他能睡懒觉、回家吃午饭以及放学后独霸操场的自由。", "explanation": "选 **A (`coveted` 觊觎、贪婪地羡慕)**，符合同学们对他特权的嫉妒。干扰项：B. `concealed` 隐藏；C. `consented` 同意；D. `contrived` 图谋。", "translationHtml": "小路易把学校操场当成自己的地盘，其他学童都很羡慕他能睡懒觉、回家吃午饭以及放学后独霸操场的自由。", "explanationHtml": "选 <strong>A (<code>coveted</code> 觊觎、贪婪地羡慕)</strong>，符合同学们对他特权的嫉妒。干扰项：B. <code>concealed</code> 隐藏；C. <code>consented</code> 同意；D. <code>contrived</code> 图谋。", "stemHtml": "Junior regarded the school playground as his own territory, and other schoolchildren <span class=\"blank\">______</span> his freedom to sleep late, go home for lunch, and dominate the playground after class."}, {"id": "U6-6", "unit": 6, "num": 6, "stem": "The boundary Geraldine drew between \"decent colored people\" and poorer darker-skinned blacks was blurry; subtle and ______ signs could blur the line further, so constant vigilance was required.", "options": ["tedious", "telltale", "tentative", "temperate"], "answerIndex": 1, "translation": "杰拉尔丁在“体面的有色人种”和更穷、肤色更深的黑人之间划下的界线本就模糊；细微却会泄底的迹象随时可能让这条界线更加模糊，因此必须时刻保持警惕。", "explanation": "选 **B (`telltale` 泄密的、暴露实情的)**，对应课文第12段 `subtle and telltale signs`。干扰项：A. `tedious` 冗长乏味的；C. `tentative` 试探性的；D. `temperate` 温和有节制的。", "translationHtml": "杰拉尔丁在“体面的有色人种”和更穷、肤色更深的黑人之间划下的界线本就模糊；细微却会泄底的迹象随时可能让这条界线更加模糊，因此必须时刻保持警惕。", "explanationHtml": "选 <strong>B (<code>telltale</code> 泄密的、暴露实情的)</strong>，对应课文第12段 <code>subtle and telltale signs</code>。干扰项：A. <code>tedious</code> 冗长乏味的；C. <code>tentative</code> 试探性的；D. <code>temperate</code> 温和有节制的。", "stemHtml": "The boundary Geraldine drew between &quot;decent colored people&quot; and poorer darker-skinned blacks was blurry; subtle and <span class=\"blank\">______</span> signs could blur the line further, so constant vigilance was required."}, {"id": "U6-7", "unit": 6, "num": 7, "stem": "As a young boy, Junior secretly longed to fit in with the wild black boys, to share with them the ______ of trivial masculine feats like spitting contests.", "options": ["loopholes", "liabilities", "legends", "laurels"], "answerIndex": 3, "translation": "小时候，小路易暗地里渴望融入那些野性的黑人男孩，与他们一同分享吐唾沫比赛之类琐碎男子汉壮举带来的荣光。", "explanation": "选 **D (`laurels` 桂冠、殊荣)**，反讽修饰男孩之间幼稚的攀比胜利。干扰项：A. `loopholes` 漏洞；B. `liabilities` 累赘/责任；C. `legends` 传说。", "translationHtml": "小时候，小路易暗地里渴望融入那些野性的黑人男孩，与他们一同分享吐唾沫比赛之类琐碎男子汉壮举带来的荣光。", "explanationHtml": "选 <strong>D (<code>laurels</code> 桂冠、殊荣)</strong>，反讽修饰男孩之间幼稚的攀比胜利。干扰项：A. <code>loopholes</code> 漏洞；B. <code>liabilities</code> 累赘/责任；C. <code>legends</code> 传说。", "stemHtml": "As a young boy, Junior secretly longed to fit in with the wild black boys, to share with them the <span class=\"blank\">______</span> of trivial masculine feats like spitting contests."}, {"id": "U6-8", "unit": 6, "num": 8, "stem": "The little girls from poor families stared up at Geraldine with wide, unblinking eyes, completely ______, as if questioning everything about her refined, privileged life.", "options": ["unabashed", "unaccountable", "unyielding", "unanimous"], "answerIndex": 0, "translation": "穷苦人家的小女孩睁着大而直勾勾的眼睛仰望着杰拉尔丁，毫不羞怯，仿佛在质问她精致优越生活中的一切。", "explanation": "选 **A (`unabashed` 毫不羞怯的、坦然直视的)**，对应课文第48段 `Unblinking and unabashed`。干扰项：B. `unaccountable` 无法解释的；C. `unyielding` 不屈的；D. `unanimous` 一致同意的。", "translationHtml": "穷苦人家的小女孩睁着大而直勾勾的眼睛仰望着杰拉尔丁，毫不羞怯，仿佛在质问她精致优越生活中的一切。", "explanationHtml": "选 <strong>A (<code>unabashed</code> 毫不羞怯的、坦然直视的)</strong>，对应课文第48段 <code>Unblinking and unabashed</code>。干扰项：B. <code>unaccountable</code> 无法解释的；C. <code>unyielding</code> 不屈的；D. <code>unanimous</code> 一致同意的。", "stemHtml": "The little girls from poor families stared up at Geraldine with wide, unblinking eyes, completely <span class=\"blank\">______</span>, as if questioning everything about her refined, privileged life."}, {"id": "U6-9", "unit": 6, "num": 9, "stem": "These brown girls always keep their clothes neat and crisp: their white blouses are carefully ______, and their blue skirts are ironed until they take on a deep purple hue.", "options": ["starched", "stitched", "stripped", "stacked"], "answerIndex": 0, "translation": "这些棕皮肤姑娘总是把衣服穿得整洁挺括：她们的白衬衫精心上了浆，蓝裙子熨得几乎泛出深紫色。", "explanation": "选 **A (`starched` 上浆熨挺括的)**，对应课文第2段 `white blouses starched`。干扰项：B. `stitched` 缝制的；C. `stripped` 剥去的；D. `stacked` 堆叠的。", "translationHtml": "这些棕皮肤姑娘总是把衣服穿得整洁挺括：她们的白衬衫精心上了浆，蓝裙子熨得几乎泛出深紫色。", "explanationHtml": "选 <strong>A (<code>starched</code> 上浆熨挺括的)</strong>，对应课文第2段 <code>white blouses starched</code>。干扰项：B. <code>stitched</code> 缝制的；C. <code>stripped</code> 剥去的；D. <code>stacked</code> 堆叠的。", "stemHtml": "These brown girls always keep their clothes neat and crisp: their white blouses are carefully <span class=\"blank\">______</span>, and their blue skirts are ironed until they take on a deep purple hue."}, {"id": "U6-10", "unit": 6, "num": 10, "stem": "Junior took great ______ in bullying younger girls, laughing heartily when they stumbled and cried in fear on the playground.", "options": ["relish", "remorse", "reproach", "resilience"], "answerIndex": 0, "translation": "小路易以欺负年幼女孩为乐，看到她们在操场上跌倒、吓得大哭时便开怀大笑。", "explanation": "选 **A (`relish` 极大乐趣)**，固定搭配 `take great relish in doing sth.`（津津有味/兴致勃勃地做某事）。干扰项：B. `remorse` 懊悔；C. `reproach` 责备；D. `resilience` 韧性。", "translationHtml": "小路易以欺负年幼女孩为乐，看到她们在操场上跌倒、吓得大哭时便开怀大笑。", "explanationHtml": "选 <strong>A (<code>relish</code> 极大乐趣)</strong>，固定搭配 <code>take great relish in doing sth.</code>（津津有味/兴致勃勃地做某事）。干扰项：B. <code>remorse</code> 懊悔；C. <code>reproach</code> 责备；D. <code>resilience</code> 韧性。", "stemHtml": "Junior took great <span class=\"blank\">______</span> in bullying younger girls, laughing heartily when they stumbled and cried in fear on the playground."}, {"id": "U6-11", "unit": 6, "num": 11, "stem": "The fragile distinction Geraldine maintained between \"refined colored people\" and lower-class blacks was under constant threat; subtle daily details could easily ______ the boundary she tried so hard to uphold.", "options": ["eject", "evoke", "erode", "elude"], "answerIndex": 2, "translation": "杰拉尔丁在“有教养的有色人种”和底层黑人之间维系的脆弱区隔时刻面临威胁；日常的细微之处随时可能侵蚀她苦心捍卫的界线。", "explanation": "选 **C (`erode` 侵蚀、逐渐磨损)**，对应课文第12段 `threatened to erode it`。干扰项：A. `eject` 驱逐；B. `evoke` 唤起；D. `elude` 躲避。", "translationHtml": "杰拉尔丁在“有教养的有色人种”和底层黑人之间维系的脆弱区隔时刻面临威胁；日常的细微之处随时可能侵蚀她苦心捍卫的界线。", "explanationHtml": "选 <strong>C (<code>erode</code> 侵蚀、逐渐磨损)</strong>，对应课文第12段 <code>threatened to erode it</code>。干扰项：A. <code>eject</code> 驱逐；B. <code>evoke</code> 唤起；D. <code>elude</code> 躲避。", "stemHtml": "The fragile distinction Geraldine maintained between &quot;refined colored people&quot; and lower-class blacks was under constant threat; subtle daily details could easily <span class=\"blank\">______</span> the boundary she tried so hard to uphold."}, {"id": "U6-12", "unit": 6, "num": 12, "stem": "Men know that if they marry such a brown girl, their crisp Sunday shirts will ______ on hangers by the door, perfectly starched and spotlessly white.", "options": ["billow", "bother", "blink", "blunder"], "answerIndex": 0, "translation": "男人们知道，只要娶了这样的棕皮肤姑娘，他们周日穿的挺括衬衫就会挂在门边衣架上鼓鼓地撑开，浆得笔挺，洁白无瑕。", "explanation": "选 **A (`billow` 鼓起、撑开)**，对应课文第5段 `billow on hangers`。干扰项：B. `bother` 打扰；C. `blink` 眨眼；D. `blunder` 犯错。", "translationHtml": "男人们知道，只要娶了这样的棕皮肤姑娘，他们周日穿的挺括衬衫就会挂在门边衣架上鼓鼓地撑开，浆得笔挺，洁白无瑕。", "explanationHtml": "选 <strong>A (<code>billow</code> 鼓起、撑开)</strong>，对应课文第5段 <code>billow on hangers</code>。干扰项：B. <code>bother</code> 打扰；C. <code>blink</code> 眨眼；D. <code>blunder</code> 犯错。", "stemHtml": "Men know that if they marry such a brown girl, their crisp Sunday shirts will <span class=\"blank\">______</span> on hangers by the door, perfectly starched and spotlessly white."}, {"id": "U6-13", "unit": 6, "num": 13, "stem": "The cat would ______ beneath Geraldine's gentle touch, flattening his eyes in sheer delight, offering her a quiet comfort she could not get from her husband or son.", "options": ["wreck", "wither", "wrench", "writhe"], "answerIndex": 3, "translation": "黑猫会在杰拉尔丁轻柔的爱抚下扭动身子，舒服得把眼睛眯成一条缝，给她带来从丈夫和儿子身上都得不到的宁静慰藉。", "explanation": "选 **D (`writhe` 扭动身体)**，对应课文第7段 *writhes beneath her hand*。干扰项：A. `wreck` 毁坏；B. `wither` 枯萎；C. `wrench` 猛拧。", "translationHtml": "黑猫会在杰拉尔丁轻柔的爱抚下扭动身子，舒服得把眼睛眯成一条缝，给她带来从丈夫和儿子身上都得不到的宁静慰藉。", "explanationHtml": "选 <strong>D (<code>writhe</code> 扭动身体)</strong>，对应课文第7段 *writhes beneath her hand*。干扰项：A. <code>wreck</code> 毁坏；B. <code>wither</code> 枯萎；C. <code>wrench</code> 猛拧。", "stemHtml": "The cat would <span class=\"blank\">______</span> beneath Geraldine&#x27;s gentle touch, flattening his eyes in sheer delight, offering her a quiet comfort she could not get from her husband or son."}, {"id": "U6-14", "unit": 6, "num": 14, "stem": "Full of mischief, Junior ______ at Pecola, \"Here is your kitten!\" before throwing the big black cat straight at her face to scare her.", "options": ["screeched", "sobbed", "sneered", "sighed"], "answerIndex": 0, "translation": "满脑子坏点子的小路易朝佩科拉尖叫道：“你的小猫来啦！”随后便把大黑猫直直朝她脸上扔去，好吓唬她。", "explanation": "选 **A (`screeched` 尖叫)**，对应课文第35段原词。干扰项：B. `sobbed` 哭泣；C. `sneered` 嘲笑；D. `sighed` 叹气。", "translationHtml": "满脑子坏点子的小路易朝佩科拉尖叫道：“你的小猫来啦！”随后便把大黑猫直直朝她脸上扔去，好吓唬她。", "explanationHtml": "选 <strong>A (<code>screeched</code> 尖叫)</strong>，对应课文第35段原词。干扰项：B. <code>sobbed</code> 哭泣；C. <code>sneered</code> 嘲笑；D. <code>sighed</code> 叹气。", "stemHtml": "Full of mischief, Junior <span class=\"blank\">______</span> at Pecola, &quot;Here is your kitten!&quot; before throwing the big black cat straight at her face to scare her."}, {"id": "U6-15", "unit": 6, "num": 15, "stem": "The brown girl never argues with her husband loudly; a mere ______ glance is enough to let him know he should smoke on the back porch instead of inside the house.", "options": ["sidelong", "solemn", "savage", "subtle"], "answerIndex": 0, "translation": "这名棕皮肤姑娘从不大声与丈夫争吵；只消斜睨一眼，就足以让他明白该去后廊抽烟，而不是待在屋里。", "explanation": "选 **A (`sidelong` 斜视的、侧面的)**，对应课文第6段 *A sidelong look*。干扰项：B. `solemn` 庄严的；C. `savage` 野蛮的；D. `subtle` 微妙的。", "translationHtml": "这名棕皮肤姑娘从不大声与丈夫争吵；只消斜睨一眼，就足以让他明白该去后廊抽烟，而不是待在屋里。", "explanationHtml": "选 <strong>A (<code>sidelong</code> 斜视的、侧面的)</strong>，对应课文第6段 *A sidelong look*。干扰项：B. <code>solemn</code> 庄严的；C. <code>savage</code> 野蛮的；D. <code>subtle</code> 微妙的。", "stemHtml": "The brown girl never argues with her husband loudly; a mere <span class=\"blank\">______</span> glance is enough to let him know he should smoke on the back porch instead of inside the house."}, {"id": "U7-1", "unit": 7, "num": 1, "stem": "Rich and poor have lived together, always uncomfortably and sometimes ______, since the beginning of time.", "options": ["perversely", "perilously", "persistently", "pertinaciously"], "answerIndex": 1, "translation": "自古以来，富人与穷人一直比邻而居，相处得总是颇不自在，有时甚至险象环生。", "explanation": "选 **B (`perilously` 危险地、险象环生地)**，修饰贫富对立的潜在危机。干扰项：A. `perversely` 乖张反常地；C. `persistently` 持续地；D. `pertinaciously` 顽固执拗地。", "translationHtml": "自古以来，富人与穷人一直比邻而居，相处得总是颇不自在，有时甚至险象环生。", "explanationHtml": "选 <strong>B (<code>perilously</code> 危险地、险象环生地)</strong>，修饰贫富对立的潜在危机。干扰项：A. <code>perversely</code> 乖张反常地；C. <code>persistently</code> 持续地；D. <code>pertinaciously</code> 顽固执拗地。", "stemHtml": "Rich and poor have lived together, always uncomfortably and sometimes <span class=\"blank\">______</span>, since the beginning of time."}, {"id": "U7-2", "unit": 7, "num": 2, "stem": "Plutarch was led to say: \"An imbalance between rich and poor is the oldest and most fatal ______ of all republics.\"", "options": ["predicament", "malnutrition", "alienation", "ailment"], "answerIndex": 3, "translation": "普鲁塔克曾感慨道：“贫富失衡，是一切共和国最古老、最致命的病症。”", "explanation": "选 **D (`ailment` 病症、顽疾)**，呼应前文 `fatal`（致命的）。干扰项：A. `predicament` 困境；B. `malnutrition` 营养不良；C. `alienation` 疏离。", "translationHtml": "普鲁塔克曾感慨道：“贫富失衡，是一切共和国最古老、最致命的病症。”", "explanationHtml": "选 <strong>D (<code>ailment</code> 病症、顽疾)</strong>，呼应前文 <code>fatal</code>（致命的）。干扰项：A. <code>predicament</code> 困境；B. <code>malnutrition</code> 营养不良；C. <code>alienation</code> 疏离。", "stemHtml": "Plutarch was led to say: &quot;An imbalance between rich and poor is the oldest and most fatal <span class=\"blank\">______</span> of all republics.&quot;"}, {"id": "U7-3", "unit": 7, "num": 3, "stem": "\"By the principle of utility,\" Bentham said in 1789, \"is meant the principle which approves or disapproves of every action whatsoever according to the tendency which it appears to have to ______ or diminish the happiness of the party whose interest is in question.\"", "options": ["augment", "aggravate", "agitate", "allocate"], "answerIndex": 0, "translation": "边沁在1789年说：“所谓功利原则，是指根据任何行为似乎会增进还是减损相关利益当事人的幸福之趋势，来对其表示赞成或反对的原则。”", "explanation": "选 **A (`augment` 增进、扩大)**，与后面的 `diminish`（减损）构成正反义对偶。干扰项：B. `aggravate` 恶化（多接负面词）；C. `agitate` 煽动；D. `allocate` 分配。", "translationHtml": "边沁在1789年说：“所谓功利原则，是指根据任何行为似乎会增进还是减损相关利益当事人的幸福之趋势，来对其表示赞成或反对的原则。”", "explanationHtml": "选 <strong>A (<code>augment</code> 增进、扩大)</strong>，与后面的 <code>diminish</code>（减损）构成正反义对偶。干扰项：B. <code>aggravate</code> 恶化（多接负面词）；C. <code>agitate</code> 煽动；D. <code>allocate</code> 分配。", "stemHtml": "&quot;By the principle of utility,&quot; Bentham said in 1789, &quot;is meant the principle which approves or disapproves of every action whatsoever according to the tendency which it appears to have to <span class=\"blank\">______</span> or diminish the happiness of the party whose interest is in question.&quot;"}, {"id": "U7-4", "unit": 7, "num": 4, "stem": "The poverty of the poor was the fault of the poor. And it was so because it was a product of their excessive ______: their grievously uncontrolled lust caused them to breed up to the full limits of the available subsistence.", "options": ["fragility", "ferocity", "fecundity", "fidelity"], "answerIndex": 2, "translation": "穷人的贫困是穷人自己的错，因为它是他们过度繁殖的产物：他们严重失控的欲望使他们不断生育，直至耗尽现有生活资料所能养活的极限。", "explanation": "选 **C (`fecundity` 多产、繁殖力)**，呼应后文 `breed up to the full limits`。干扰项：A. `fragility` 脆弱；B. `ferocity` 凶猛；D. `fidelity` 忠诚。", "translationHtml": "穷人的贫困是穷人自己的错，因为它是他们过度繁殖的产物：他们严重失控的欲望使他们不断生育，直至耗尽现有生活资料所能养活的极限。", "explanationHtml": "选 <strong>C (<code>fecundity</code> 多产、繁殖力)</strong>，呼应后文 <code>breed up to the full limits</code>。干扰项：A. <code>fragility</code> 脆弱；B. <code>ferocity</code> 凶猛；D. <code>fidelity</code> 忠诚。", "stemHtml": "The poverty of the poor was the fault of the poor. And it was so because it was a product of their excessive <span class=\"blank\">______</span>: their grievously uncontrolled lust caused them to breed up to the full limits of the available subsistence."}, {"id": "U7-5", "unit": 7, "num": 5, "stem": "Poverty being caused in the bed meant that the rich were not responsible for either its creation or its ______.", "options": ["amelioration", "acceleration", "accommodation", "accumulation"], "answerIndex": 0, "translation": "贫困既然是在床上闹出来的，就意味着富人对贫困的产生既不负责，对改善贫困也无需负责。", "explanation": "选 **A (`amelioration` 减轻、改善)**，与前面的 `creation`（制造/产生）对应。干扰项：B. `acceleration` 加速；C. `accommodation` 调节/食宿；D. `accumulation` 积累。", "translationHtml": "贫困既然是在床上闹出来的，就意味着富人对贫困的产生既不负责，对改善贫困也无需负责。", "explanationHtml": "选 <strong>A (<code>amelioration</code> 减轻、改善)</strong>，与前面的 <code>creation</code>（制造/产生）对应。干扰项：B. <code>acceleration</code> 加速；C. <code>accommodation</code> 调节/食宿；D. <code>accumulation</code> 积累。", "stemHtml": "Poverty being caused in the bed meant that the rich were not responsible for either its creation or its <span class=\"blank\">______</span>."}, {"id": "U7-6", "unit": 7, "num": 6, "stem": "In economic life, as in biological development, the ______ rule was survival of the fittest.", "options": ["overwhelming", "underlying", "outstanding", "overriding"], "answerIndex": 3, "translation": "在经济生活中，正如在生物演化中一样，压倒一切的法则就是适者生存。", "explanation": "选 **D (`overriding` 压倒一切的、最首要的)**，常修饰 `rule / principle / concern`。干扰项：A. `overwhelming` 势不可挡的；B. `underlying` 潜在的；C. `outstanding` 杰出的。", "translationHtml": "在经济生活中，正如在生物演化中一样，压倒一切的法则就是适者生存。", "explanationHtml": "选 <strong>D (<code>overriding</code> 压倒一切的、最首要的)</strong>，常修饰 <code>rule / principle / concern</code>。干扰项：A. <code>overwhelming</code> 势不可挡的；B. <code>underlying</code> 潜在的；C. <code>outstanding</code> 杰出的。", "stemHtml": "In economic life, as in biological development, the <span class=\"blank\">______</span> rule was survival of the fittest."}, {"id": "U7-7", "unit": 7, "num": 7, "stem": "The weak and unfortunate being ______, the quality of the human family is thus strengthened.", "options": ["extracted", "extruded", "exerted", "expired"], "answerIndex": 1, "translation": "弱者与不幸之人被排挤淘汰出去，人类大家庭的整体素质便由此得到提升。", "explanation": "选 **B (`extruded` 被排挤出去、挤压出)**，描述社会达尔文主义的残酷淘汰。干扰项：A. `extracted` 提取；C. `exerted` 施加；D. `expired` 到期/死亡。", "translationHtml": "弱者与不幸之人被排挤淘汰出去，人类大家庭的整体素质便由此得到提升。", "explanationHtml": "选 <strong>B (<code>extruded</code> 被排挤出去、挤压出)</strong>，描述社会达尔文主义的残酷淘汰。干扰项：A. <code>extracted</code> 提取；C. <code>exerted</code> 施加；D. <code>expired</code> 到期/死亡。", "stemHtml": "The weak and unfortunate being <span class=\"blank\">______</span>, the quality of the human family is thus strengthened."}, {"id": "U7-8", "unit": 7, "num": 8, "stem": "We passed on to the more ______ denial of poverty associated with Calvin Coolidge and Herbert Hoover.", "options": ["ambiguous", "anonymous", "amorphous", "autonomous"], "answerIndex": 2, "translation": "接着，我们转向与卡尔文·柯立芝及赫伯特·胡佛相关的那种更为含糊笼统的贫困否定论。", "explanation": "选 **C (`amorphous` 无定形的、含糊笼统的)**，词根 `a-`（无）+ `morph`（形状）。干扰项：A. `ambiguous` 模棱两可的；B. `anonymous` 匿名的；D. `autonomous` 自治的。", "translationHtml": "接着，我们转向与卡尔文·柯立芝及赫伯特·胡佛相关的那种更为含糊笼统的贫困否定论。", "explanationHtml": "选 <strong>C (<code>amorphous</code> 无定形的、含糊笼统的)</strong>，词根 <code>a-</code>（无）+ <code>morph</code>（形状）。干扰项：A. <code>ambiguous</code> 模棱两可的；B. <code>anonymous</code> 匿名的；D. <code>autonomous</code> 自治的。", "stemHtml": "We passed on to the more <span class=\"blank\">______</span> denial of poverty associated with Calvin Coolidge and Herbert Hoover."}, {"id": "U7-9", "unit": 7, "num": 9, "stem": "It is then argued that the government is inherently incompetent, except as regards weapons design and ______ and the overall management of the Pentagon.", "options": ["procurement", "prosecution", "prosperity", "presumption"], "answerIndex": 0, "translation": "于是有人论证说，政府天生无能——当然，武器设计与采购以及五角大楼的全面管理除外。", "explanation": "选 **A (`procurement` 采购)**，尤指政府/军方的设备物资采购。干扰项：B. `prosecution` 起诉；C. `prosperity` 繁荣；D. `presumption` 假定。", "translationHtml": "于是有人论证说，政府天生无能——当然，武器设计与采购以及五角大楼的全面管理除外。", "explanationHtml": "选 <strong>A (<code>procurement</code> 采购)</strong>，尤指政府/军方的设备物资采购。干扰项：B. <code>prosecution</code> 起诉；C. <code>prosperity</code> 繁荣；D. <code>presumption</code> 假定。", "stemHtml": "It is then argued that the government is inherently incompetent, except as regards weapons design and <span class=\"blank\">______</span> and the overall management of the Pentagon."}, {"id": "U7-10", "unit": 7, "num": 10, "stem": "Being incompetent and ineffective, it must not be asked to ______ the poor; it will only louse things up or make things worse.", "options": ["summon", "suppress", "subscribe", "succor"], "answerIndex": 3, "translation": "既然政府无能且效率低下，就不应要求它去救济穷人；它只会把事情搞砸或弄得更糟。", "explanation": "选 **D (`succor` 救济、援助困苦者)**，对应政府救济职能。干扰项：A. `summon` 召唤；B. `suppress` 镇压；C. `subscribe` 订阅/赞同。", "translationHtml": "既然政府无能且效率低下，就不应要求它去救济穷人；它只会把事情搞砸或弄得更糟。", "explanationHtml": "选 <strong>D (<code>succor</code> 救济、援助困苦者)</strong>，对应政府救济职能。干扰项：A. <code>summon</code> 召唤；B. <code>suppress</code> 镇压；C. <code>subscribe</code> 订阅/赞同。", "stemHtml": "Being incompetent and ineffective, it must not be asked to <span class=\"blank\">______</span> the poor; it will only louse things up or make things worse."}, {"id": "U7-11", "unit": 7, "num": 11, "stem": "The ______ of government incompetence is associated in our time with the general condemnation of the bureaucrat.", "options": ["allocation", "allegation", "allegiance", "allergy"], "answerIndex": 1, "translation": "在我们这个时代，对政府无能的指控往往与对官僚群体的普遍谴责联系在一起。", "explanation": "选 **B (`allegation` 指责、未经证实的声称)**，呼应后文 `condemnation`。干扰项：A. `allocation` 分配；C. `allegiance` 忠诚；D. `allergy` 过敏。", "translationHtml": "在我们这个时代，对政府无能的指控往往与对官僚群体的普遍谴责联系在一起。", "explanationHtml": "选 <strong>B (<code>allegation</code> 指责、未经证实的声称)</strong>，呼应后文 <code>condemnation</code>。干扰项：A. <code>allocation</code> 分配；C. <code>allegiance</code> 忠诚；D. <code>allergy</code> 过敏。", "stemHtml": "The <span class=\"blank\">______</span> of government incompetence is associated in our time with the general condemnation of the bureaucrat."}, {"id": "U7-12", "unit": 7, "num": 12, "stem": "We have great corporate bureaucracies ______ with corporate bureaucrats, but they are good; only public bureaucracy and government servants are bad.", "options": ["reckless", "reminiscent", "replete", "reciprocal"], "answerIndex": 2, "translation": "我们的大公司里有着庞大且塞满企业官僚的官僚机构，可它们却是好的；只有公共官僚机构和政府公务员才是坏的。", "explanation": "选 **C (`replete` 充满的、塞满的)**，固定搭配 `be replete with`。干扰项：A. `reckless` 鲁莽的；B. `reminiscent` 令人怀想的（`of`）；D. `reciprocal` 互惠的。", "translationHtml": "我们的大公司里有着庞大且塞满企业官僚的官僚机构，可它们却是好的；只有公共官僚机构和政府公务员才是坏的。", "explanationHtml": "选 <strong>C (<code>replete</code> 充满的、塞满的)</strong>，固定搭配 <code>be replete with</code>。干扰项：A. <code>reckless</code> 鲁莽的；B. <code>reminiscent</code> 令人怀想的（<code>of</code>）；D. <code>reciprocal</code> 互惠的。", "stemHtml": "We have great corporate bureaucracies <span class=\"blank\">______</span> with corporate bureaucrats, but they are good; only public bureaucracy and government servants are bad."}, {"id": "U7-13", "unit": 7, "num": 13, "stem": "When these ______ have occurred, they have, oddly enough, all been in the Pentagon.", "options": ["abrasions", "abstentions", "aberrations", "abductions"], "answerIndex": 2, "translation": "说来也怪，每当这类荒唐反常的挥霍事件发生时，竟全都出在五角大楼里。", "explanation": "选 **C (`aberrations` 反常行为、越轨荒唐事)**，指前文高价买扳手、马桶圈等反常乱象。干扰项：A. `abrasions` 擦伤；B. `abstentions` 弃权；D. `abductions` 绑架。", "translationHtml": "说来也怪，每当这类荒唐反常的挥霍事件发生时，竟全都出在五角大楼里。", "explanationHtml": "选 <strong>C (<code>aberrations</code> 反常行为、越轨荒唐事)</strong>，指前文高价买扳手、马桶圈等反常乱象。干扰项：A. <code>abrasions</code> 擦伤；B. <code>abstentions</code> 弃权；D. <code>abductions</code> 绑架。", "stemHtml": "When these <span class=\"blank\">______</span> have occurred, they have, oddly enough, all been in the Pentagon."}, {"id": "U7-14", "unit": 7, "num": 14, "stem": "They transfer income from the diligent to the idle and ______, thus reducing the effort of the diligent and encouraging the idleness of the idle.", "options": ["ferocious", "feeble", "formidable", "feckless"], "answerIndex": 3, "translation": "这些救济措施把收入从勤奋者手中转给了懒惰且不负责任的人，从而削弱了勤快人的干劲，助长了懒人的惰性。", "explanation": "选 **D (`feckless` 软弱无能、不负责任的)**，与 `idle` 构成贬义并列。干扰项：A. `ferocious` 凶猛的；B. `feeble` 虚弱的；C. `formidable` 令人敬畏的。", "translationHtml": "这些救济措施把收入从勤奋者手中转给了懒惰且不负责任的人，从而削弱了勤快人的干劲，助长了懒人的惰性。", "explanationHtml": "选 <strong>D (<code>feckless</code> 软弱无能、不负责任的)</strong>，与 <code>idle</code> 构成贬义并列。干扰项：A. <code>ferocious</code> 凶猛的；B. <code>feeble</code> 虚弱的；C. <code>formidable</code> 令人敬畏的。", "stemHtml": "They transfer income from the diligent to the idle and <span class=\"blank\">______</span>, thus reducing the effort of the diligent and encouraging the idleness of the idle."}, {"id": "U7-15", "unit": 7, "num": 15, "stem": "To the extent that we can make contentment as nearly universal as possible, we will preserve and enlarge the social and political ______ for which conservatives, above all, should yearn.", "options": ["tranquility", "transaction", "transition", "transmission"], "answerIndex": 0, "translation": "我们越能让尽可能多的人安居知足，就越能维护并增进社会和政治的安宁——而这正是保守主义者最应当渴望的东西。", "explanation": "选 **A (`tranquility` 安宁、安定秩序)**，呼应前文避免社会动荡的论述。干扰项：B. `transaction` 交易；C. `transition` 过渡；D. `transmission` 传播。", "translationHtml": "我们越能让尽可能多的人安居知足，就越能维护并增进社会和政治的安宁——而这正是保守主义者最应当渴望的东西。", "explanationHtml": "选 <strong>A (<code>tranquility</code> 安宁、安定秩序)</strong>，呼应前文避免社会动荡的论述。干扰项：B. <code>transaction</code> 交易；C. <code>transition</code> 过渡；D. <code>transmission</code> 传播。", "stemHtml": "To the extent that we can make contentment as nearly universal as possible, we will preserve and enlarge the social and political <span class=\"blank\">______</span> for which conservatives, above all, should yearn."}];
+const STORAGE_KEY = "adv_eng_wrong_book_v1";
+
+let wrongBook = {};
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) wrongBook = JSON.parse(saved) || {};
+} catch (e) { wrongBook = {}; }
+
+function saveWrongBook() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wrongBook)); } catch (e) {}
+  updateWrongCount();
+}
+
+let mode = "practice"; // "practice" | "mock" | "wrong-quiz" | "wrong"
+let selectedUnit = "all";
+let isShuffled = false;
+let deck = [...QUESTIONS];
+let idx = 0;
+let sessionAnswers = {}; // id -> chosenIndex
+let totalAnswered = 0;
+let totalCorrect = 0;
+
+const el = id => document.getElementById(id);
+
+function updateWrongCount() {
+  el("wbCount").textContent = Object.keys(wrongBook).length;
+}
+
+function updateAccuracy() {
+  const pct = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+  el("accuracyBadge").textContent = `正确率 ${pct}%`;
+}
+
+function buildPracticeDeck() {
+  let list = selectedUnit === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => String(q.unit) === String(selectedUnit));
+  if (isShuffled) list.sort(() => Math.random() - 0.5);
+  deck = list;
+  idx = 0;
+}
+
+function buildMockDeck() {
+  const copy = [...QUESTIONS].sort(() => Math.random() - 0.5);
+  deck = copy.slice(0, 10);
+  idx = 0;
+  sessionAnswers = {};
+  el("mockSummary").classList.remove("show");
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === newMode || (newMode === "wrong-quiz" && b.dataset.mode === "wrong"));
+  });
+  el("practiceControls").style.display = newMode === "practice" ? "block" : "none";
+  el("mockControls").style.display = newMode === "mock" ? "block" : "none";
+  el("wrongPanel").classList.toggle("show", newMode === "wrong");
+  el("quizCard").style.display = newMode === "wrong" ? "none" : "block";
+  el("bottomBar").style.display = newMode === "wrong" ? "none" : "block";
+
+  if (newMode === "practice") {
+    buildPracticeDeck();
+    renderQuestion();
+  } else if (newMode === "mock") {
+    buildMockDeck();
+    renderQuestion();
+  } else if (newMode === "wrong") {
+    renderWrongList();
+  } else if (newMode === "wrong-quiz") {
+    const ids = Object.keys(wrongBook);
+    deck = QUESTIONS.filter(q => ids.includes(q.id));
+    idx = 0;
+    sessionAnswers = {};
+    if (!deck.length) {
+      setMode("wrong");
+      return;
+    }
+    renderQuestion();
+  }
+}
+
+function renderWrongList() {
+  const ids = Object.keys(wrongBook);
+  const container = el("wrongListContainer");
+  if (!ids.length) {
+    container.innerHTML = '<div class="empty-state">🎉 错题本还是空的！<br>做错的题会自动收进这里方便重刷。</div>';
+    el("startWrongQuizBtn").disabled = true;
+    return;
+  }
+  el("startWrongQuizBtn").disabled = false;
+  container.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(item => item.id === id);
+    if (!q) return "";
+    const wrongTimes = wrongBook[id]?.count || 1;
+    const ansText = q.options[q.answerIndex];
+    return `
+      <div class="wb-list-item">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;">
+          <span class="q-tag">Unit ${q.unit} · 第${q.num}题 · 错${wrongTimes}次</span>
+          <button class="sm-btn" onclick="removeWrong('${q.id}')" type="button">移出</button>
+        </div>
+        <div style="margin-bottom:6px;font-weight:500;">${q.stemHtml.replace('______', `<strong style="color:#15803d;">${ansText}</strong>`)}</div>
+        <div style="font-size:13px;color:#1e3a8a;margin-bottom:4px;"><strong>译文：</strong>${q.translationHtml}</div>
+        <div style="font-size:13px;color:#475569;"><strong>解析：</strong>${q.explanationHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+window.removeWrong = function(id) {
+  delete wrongBook[id];
+  saveWrongBook();
+  if (mode === "wrong") renderWrongList();
+};
+
+function renderQuestion() {
+  if (!deck.length) return;
+  const q = deck[idx];
+  el("qTag").textContent = `Unit ${q.unit} · 第${q.num}题`;
+  const inWrong = Boolean(wrongBook[q.id]);
+  el("qWrongTag").classList.toggle("show", inWrong);
+  el("bookmarkBtn").textContent = inWrong ? "移出错题本" : "加入错题本";
+
+  if (mode === "practice") {
+    el("progressText").textContent = `第 ${idx + 1} / ${deck.length} 题`;
+    el("progressFill").style.width = `${((idx + 1) / deck.length) * 100}%`;
+  } else if (mode === "mock") {
+    el("mockProgressText").textContent = `模拟卷 第 ${idx + 1} / ${deck.length} 题`;
+  } else if (mode === "wrong-quiz") {
+    el("qTag").textContent = `错题重刷 (${idx + 1}/${deck.length}) · Unit ${q.unit}`;
+  }
+
+  const chosen = sessionAnswers[q.id];
+  const answered = chosen !== undefined;
+  const letters = ["A", "B", "C", "D"];
+
+  el("qStem").innerHTML = answered
+    ? q.stemHtml.replace('<span class="blank">______</span>', `<span class="blank">${q.options[q.answerIndex]}</span>`)
+    : q.stemHtml;
+
+  el("qOptions").innerHTML = q.options.map((opt, oIdx) => {
+    let cls = "opt-btn";
+    if (answered) {
+      if (oIdx === q.answerIndex) cls += " correct";
+      else if (oIdx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" type="button" ${answered ? "disabled" : ""} onclick="chooseOption(${oIdx})">
+      <span class="opt-letter">${letters[oIdx]}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const fb = el("qFeedback");
+  if (answered) {
+    const isOk = chosen === q.answerIndex;
+    el("fbHead").className = "fb-head " + (isOk ? "ok" : "err");
+    el("fbHead").textContent = isOk
+      ? `✓ 回答正确！答案：${letters[q.answerIndex]}. ${q.options[q.answerIndex]}`
+      : `✗ 回答错误（已记入错题本）· 正确答案：${letters[q.answerIndex]}. ${q.options[q.answerIndex]}`;
+    el("fbTrans").innerHTML = `<strong>译文：</strong>${q.translationHtml}`;
+    el("fbExpl").innerHTML = `<strong>解析：</strong>${q.explanationHtml}`;
+    fb.classList.add("show");
+  } else {
+    fb.classList.remove("show");
+  }
+
+  el("prevBtn").disabled = idx === 0;
+  el("nextBtn").disabled = idx >= deck.length - 1;
+}
+
+window.chooseOption = function(oIdx) {
+  const q = deck[idx];
+  if (sessionAnswers[q.id] !== undefined) return;
+  sessionAnswers[q.id] = oIdx;
+  const isOk = oIdx === q.answerIndex;
+  totalAnswered += 1;
+  if (isOk) {
+    totalCorrect += 1;
+    if (mode === "wrong-quiz" && el("autoRemoveChk").checked && wrongBook[q.id]) {
+      delete wrongBook[q.id];
+      saveWrongBook();
+    }
+  } else {
+    const prevCount = wrongBook[q.id]?.count || 0;
+    wrongBook[q.id] = { count: prevCount + 1, ts: Date.now() };
+    saveWrongBook();
+  }
+  updateAccuracy();
+  renderQuestion();
+
+  if (mode === "mock") {
+    const doneCount = deck.filter(item => sessionAnswers[item.id] !== undefined).length;
+    if (doneCount === deck.length) {
+      const score = deck.filter(item => sessionAnswers[item.id] === item.answerIndex).length;
+      el("mockScoreText").textContent = `本次模拟得分：${score} / ${deck.length} 分`;
+      el("mockSummary").classList.add("show");
+    }
+  }
+};
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => setMode(btn.dataset.mode));
+});
+
+document.querySelectorAll("#unitPills .pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll("#unitPills .pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    selectedUnit = pill.dataset.unit;
+    buildPracticeDeck();
+    renderQuestion();
+  });
+});
+
+el("shuffleBtn").addEventListener("click", () => {
+  isShuffled = !isShuffled;
+  el("shuffleBtn").classList.toggle("active", isShuffled);
+  el("shuffleBtn").textContent = isShuffled ? "乱序" : "顺序";
+  buildPracticeDeck();
+  renderQuestion();
+});
+
+el("prevBtn").addEventListener("click", () => {
+  if (idx > 0) { idx -= 1; renderQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
+
+el("nextBtn").addEventListener("click", () => {
+  if (idx < deck.length - 1) { idx += 1; renderQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
+
+el("bookmarkBtn").addEventListener("click", () => {
+  const q = deck[idx];
+  if (wrongBook[q.id]) delete wrongBook[q.id];
+  else wrongBook[q.id] = { count: 1, ts: Date.now() };
+  saveWrongBook();
+  renderQuestion();
+});
+
+el("newMockBtn").addEventListener("click", () => { buildMockDeck(); renderQuestion(); });
+el("retryMockBtn").addEventListener("click", () => { buildMockDeck(); renderQuestion(); });
+el("startWrongQuizBtn").addEventListener("click", () => setMode("wrong-quiz"));
+el("clearWrongBtn").addEventListener("click", () => {
+  wrongBook = {};
+  saveWrongBook();
+  renderWrongList();
+});
+
+document.addEventListener("keydown", e => {
+  if (mode === "wrong") return;
+  const k = e.key.toUpperCase();
+  if (["1", "2", "3", "4"].includes(k)) chooseOption(Number(k) - 1);
+  else if (["A", "B", "C", "D"].includes(k)) chooseOption("ABCD".indexOf(k));
+  else if (e.key === "ArrowLeft" && idx > 0) { idx -= 1; renderQuestion(); }
+  else if (e.key === "ArrowRight" && idx < deck.length - 1) { idx += 1; renderQuestion(); }
+});
+
+updateWrongCount();
+updateAccuracy();
+renderQuestion();
+</script>
+</body>
+</html>
